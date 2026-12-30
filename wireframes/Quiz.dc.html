@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<title>human. Quiz wireframe</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&amp;family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'DM Sans',system-ui,sans-serif;color:#1b1d1a;background:#fff}
+*{box-sizing:border-box}
+.blk{padding:48px 72px;border-bottom:2px dashed #b9b9b0}
+.tag{display:inline-block;background:#1b1d1a;color:#d8e885;padding:3px 8px;font-size:11px;letter-spacing:.12em;font-weight:700;text-transform:uppercase;margin-bottom:16px}
+.d{font-weight:700;letter-spacing:-.055em;line-height:1;margin:0}
+.mk{box-shadow:inset 0 -.3em 0 #d8e885}
+.btn{display:inline-flex;align-items:center;background:#1b1d1a;color:#fff;padding:14px 24px;font-weight:700;font-size:15px;border-radius:6px}
+.lnk{font-weight:700;font-size:15px;border-bottom:2px solid;padding-bottom:2px}
+.card{border:1px solid #cfcbc0;background:#fbfaf6;border-radius:10px;padding:20px}
+.sm{font-size:13px;line-height:1.5;color:#3f423a}
+.p{font-size:17px;line-height:1.55;color:#3f423a;margin:0}
+.note{background:#fff6c9;border:1px solid #d9c866;color:#4a4220;font-size:12px;padding:8px 10px;line-height:1.4}
+.opt{border:1.5px solid #1b1d1a;border-radius:10px;padding:14px 16px;font-weight:700;font-size:15px;background:#fff}
+.og{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:20px}
+.q{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px}
+.bar{height:6px;background:#e4e0d5;border-radius:6px;margin-bottom:22px}.bar i{display:block;height:6px;background:#1b1d1a;border-radius:6px}
+</style>
+</helmet>
+<div style="width:100%;max-width:1280px;margin:0 auto;background:#fff">
+
+<div style="display:flex;justify-content:space-between;align-items:center;padding:0 72px;height:68px;border-bottom:1px solid #cfcbc0;flex-wrap:wrap;gap:16px"><div style="font-size:30px;font-weight:700;letter-spacing:-.09em">human<span style="color:#b84532">.</span></div><div class="sm">Navegação igual à Home · Os testes (ativo)</div><span class="btn">Entrar na lista</span></div>
+
+<div class="blk" style="background:#d8e885">
+<div class="tag">00 · Entrada</div>
+<h1 class="d" style="font-size:64px;max-width:760px">Descobre que teste <span style="box-shadow:inset 0 -.3em 0 #fff">pode fazer sentido</span> para ti.</h1>
+<p class="p" style="margin:18px 0 24px;max-width:520px;color:#1b1d1a">Cinco perguntas, um minuto. No fim, uma sugestão de por onde começar.</p>
+<span class="btn">Começar</span> <span class="lnk" style="margin-left:20px">Prefiro ver todos os testes</span>
+</div>
+
+<div class="blk"><div class="tag">01 · Pergunta 1 de 5</div><div class="bar"><i style="width:20%"></i></div>
+<div class="q"><div><h2 class="d" style="font-size:40px">O que anda a pesar mais nos teus dias?</h2><p class="sm" style="margin-top:12px">Escolhe o que mais se aplica.</p></div>
+<div><div class="og" style="margin-top:0"><div class="opt">Acordo cansado e arrasto-me o dia todo</div><div class="opt">Perdi a faísca: libido, humor, motivação</div><div class="opt">Quero cuidar do coração e do açúcar no sangue</div><div class="opt">Quero ter certezas sobre saúde sexual</div><div class="opt">Não sei. Só quero perceber como estou</div></div></div></div>
+<div class="note" style="margin-top:20px;max-width:700px">Linguagem de vida real, não de sintoma clínico. Cada opção aponta para um teste: Energia, Hormonal, Coração e metabolismo, Saúde sexual. A última leva a uma sugestão geral.</div></div>
+
+<div class="blk"><div class="tag">02 · Pergunta 2 de 5</div><div class="bar"><i style="width:40%"></i></div>
+<div class="q"><div><h2 class="d" style="font-size:40px">Há quanto tempo é assim?</h2><p class="sm" style="margin-top:12px">O tempo diz-nos se vale a pena medir.</p></div>
+<div><div class="og" style="margin-top:0"><div class="opt">Algumas semanas</div><div class="opt">Há meses</div><div class="opt">Há mais de um ano</div><div class="opt">Foi de repente e forte</div><div class="opt">Não tenho nada em concreto</div></div></div></div>
+<div class="note" style="margin-top:20px;max-width:700px">"De repente e forte" leva a um teste com aviso (ver resultado B). "Não tenho nada em concreto" serve quem respondeu "Não sei" na pergunta 1: segue para a sugestão geral, sem assumir um sintoma.</div></div>
+
+<div class="blk"><div class="tag">03 · Pergunta 3 de 5</div><div class="bar"><i style="width:60%"></i></div>
+<div class="q"><div><h2 class="d" style="font-size:40px">Como tem sido o teu sono ultimamente?</h2><p class="sm" style="margin-top:12px">Sono, stress e treino mexem nos resultados. Queremos o retrato certo.</p></div>
+<div><div class="og" style="margin-top:0"><div class="opt">Bem, 7 horas ou mais</div><div class="opt">Mal ou aos bocados</div><div class="opt">Pouco, e a vida está a mil</div><div class="opt">Treino muito</div></div></div></div>
+<div class="note" style="margin-top:20px;max-width:700px">Pergunta com tom humano e honesto (a nossa voz). Serve para contextualizar o resultado e dar uma dica de preparação, não para filtrar.</div></div>
+
+<div class="blk"><div class="tag">04 · Pergunta 4 de 5</div><div class="bar"><i style="width:80%"></i></div>
+<div class="q"><div><h2 class="d" style="font-size:40px">Para afinar a sugestão, conta-nos um pouco sobre ti.</h2><p class="sm" style="margin-top:12px">Os valores de referência mudam com a idade e o sexo biológico.</p></div>
+<div><div class="sm"><b>Idade</b></div><div class="og" style="margin-top:8px"><div class="opt">Menos de 30</div><div class="opt">30 a 44</div><div class="opt">45 a 59</div><div class="opt">60 ou mais</div></div><div class="sm" style="margin-top:20px"><b>Sexo biológico</b></div><div class="og" style="margin-top:8px"><div class="opt">Masculino</div><div class="opt">Feminino</div><div class="opt">Prefiro não dizer</div></div></div></div>
+<div class="note" style="margin-top:20px;max-width:700px">Menos de 18: resultado com aviso (ver B). Hormonal feminino ainda não existe: mostrar "a caminho" + Avisa-me, em vez de sugerir o teste errado.</div></div>
+
+<div class="blk"><div class="tag">05 · Pergunta 5 de 5</div><div class="bar"><i style="width:100%"></i></div>
+<div class="q"><div><h2 class="d" style="font-size:40px">Antes de terminar: alguma destas situações aplica-se a ti?</h2><p class="sm" style="margin-top:12px">Ajuda-nos a sugerir o teste certo e a dizer-te quando é melhor falar primeiro com um profissional.</p></div>
+<div><div class="og" style="margin-top:0"><div class="opt">Estou a tomar tratamento hormonal</div><div class="opt">Estou grávida ou a amamentar</div><div class="opt">Tenho uma doença crónica diagnosticada</div><div class="opt">Nenhuma destas</div></div></div></div>
+<div class="note" style="margin-top:20px;max-width:700px">Lista de exclusões a validar com o jurista e o laboratório. Qualquer "sim" → resultado com aviso (B).</div></div>
+
+<div class="blk" style="background:#f1ece1"><div class="tag">06 · Resultado A: sugestão</div>
+<div style="display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:40px;align-items:center"><div><h2 class="d" style="font-size:52px">Cansado há meses e a dormir mal? <span class="mk">Começa por Energia e vitalidade.</span></h2><p class="p" style="margin:16px 0">Este teste olha para o que, no sangue, pode estar por trás: ferro, vitaminas e minerais. Depois do resultado recebes um plano com o que fazer a seguir.</p><p class="sm">Não é um diagnóstico. É um ponto de partida para falares com quem sabe.</p><div style="display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-top:22px"><b style="font-size:30px">[€]</b><span class="btn">Entrar na lista</span><span class="lnk">Ver o teste</span></div><div class="sm" style="margin-top:14px">Também podes olhar para: <b>Saúde hormonal</b> · <b>Coração e metabolismo</b></div></div>
+<div class="card"><div class="sm"><b>DO PROBLEMA AO PLANO</b></div><div class="sm" style="line-height:2;margin-top:8px"><b>1 · O teu problema:</b> cansaço há meses, sono fraco<br><b>2 · O teste:</b> Energia e vitalidade<br><b>3 · O teu plano:</b> sono, movimento, alimentação e quando falar com o médico<br>Perfil: [idade, sexo]</div></div></div>
+<div class="note" style="margin-top:20px;max-width:760px">Mostra o porquê (transparência). Um teste principal e até dois alternativos. Ligação para o ecrã "Refazer" e para o catálogo.</div></div>
+
+<div class="blk"><div class="tag">07 · Resultado B: sugestão com aviso</div>
+<h2 class="d" style="font-size:44px;max-width:760px">Começa por aqui: Energia e vitalidade.</h2><p class="p" style="margin:16px 0 22px;max-width:560px">Pelo que nos disseste, este é o ponto de partida mais útil. O relatório inclui um aviso simples para levares os resultados ao teu médico.</p><span class="btn">Entrar na lista</span> <span class="lnk" style="margin-left:20px">Ver o teste</span>
+<div class="note" style="margin-top:20px;max-width:700px">O quiz termina sempre num teste. Quando há um sinal de cautela (súbito, grávida, tratamento), o aviso vem dentro do resultado, nunca no lugar dele. Texto do aviso a validar com o jurista.</div></div>
+
+<div class="blk" style="background:#1b1d1a;color:#f4f1ea"><div class="tag">Notas de desenho</div><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;font-size:14px;line-height:1.55"><div><b>Padrão de mercado</b><br>Lucis, Function e Everlywell pedem sintomas, idade e sexo antes de sugerir. Eu li só texto, não vi os fluxos. Validar com um teste de uso.</div><div><b>Interação</b><br>Uma pergunta por ecrã, barra de progresso, botão Voltar, teclado e mobile primeiro. Opções com 44px de altura mínima.</div><div><b>Privacidade</b><br>Respostas só no browser, nada gravado. Só o email da lista de espera, com consentimento à parte.</div></div></div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":4000}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
