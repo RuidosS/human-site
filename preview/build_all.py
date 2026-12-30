@@ -78,8 +78,20 @@ def launch(html):
             a.string='Encomendar'; a['id']='hdrbtn'; a['data-go']='Testes'
             l=soup.new_tag('a',id='hdrlogin',href='#'); l['data-go']='entrar'; l['style']='font-weight:700;font-size:14px;margin-right:18px;text-decoration:none'; l.string='Entrar'
             w=soup.new_tag('div',style='display:flex;align-items:center'); a.insert_before(w); w.append(l); w.append(a.extract())
+    addact(soup)
     return str(soup)
 PAGE=['']
+def addact(soup):
+    lg=soup.find(id='hdrlogin')
+    if lg and not soup.find(class_='act-d'):
+        d=soup.new_tag('a',href='#'); d['data-go']='AtivarKit'; d['class']=['act-d']; d['style']='font-weight:700;font-size:14px;margin-right:18px;text-decoration:none'; d.string='Ativar kit'
+        lg.insert_before(d)
+        nav=soup.find(class_='hdr')
+        if nav:
+            kids=nav.find_all(recursive=False)
+            if len(kids)>1:
+                m=soup.new_tag('a',href='#'); m['data-go']='AtivarKit'; m['class']=['act-m']; m['style']='color:#1b1d1a;text-decoration:none;font-weight:700'; m.string='Ativar kit'
+                kids[1].insert(0,m)
 def fakehdr(html):
     soup=BeautifulSoup(html,'html.parser')
     root=soup.find('div',style=re.compile('max-width:1280px'))
