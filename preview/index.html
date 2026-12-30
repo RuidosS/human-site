@@ -42,13 +42,17 @@ main{padding-top:32px;padding-bottom:48px}footer{border-top:1px solid var(--line
 main{padding-left:56px;padding-right:56px}body{background:#fff}
 h1{letter-spacing:-.055em;font-weight:700}h2{letter-spacing:-.03em;font-weight:700}.card{border-radius:10px}.wrap{max-width:1280px}
 @media(max-width:700px){.hd{padding:0 16px}main{padding-left:0;padding-right:0}}
+@media(max-width:700px){.res td:nth-child(5),.res th:nth-child(5){display:none}.res table{min-width:0}td,th{padding:8px 6px;font-size:14px}.demo b{display:none}.hd{padding:12px 16px;height:auto;gap:10px}.hd .nv{order:3;width:100%;gap:18px;overflow-x:auto;white-space:nowrap;flex-wrap:nowrap}
+.demo .hint{display:none}.demo{padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}.demo .in{gap:6px 10px}.demo select{max-width:190px}
+body{padding-bottom:70px}h1{font-size:clamp(28px,9vw,40px)}h2{font-size:1.25rem}.btn{min-height:44px}.ft{padding:28px 0}
+main{padding-top:20px;padding-bottom:20px}.wrap{padding-left:16px;padding-right:16px}.card{padding:16px}}
 .tag{background:#fff3a3;padding:0 4px;border-radius:3px;font-size:.85em}
 </style>
 <iframe id="fr" title="human." style="width:100%;border:0;display:block;min-height:700px;background:#fff"></iframe><div id="app" hidden></div>
 <div class="demo"><div class="in"><b>DEMO · dados fictícios</b>
 <label class="row" style="align-items:center">Utilizador <select id="who"></select></label>
 <label class="row" style="align-items:center"><input type="checkbox" id="lab"> Laboratório fechado</label>
-<span style="opacity:.7">Códigos de teste: <b>HUM-OK1</b> (válido, teste Energia), <b>HUM-USADO</b> (já usado), qualquer outro = inválido</span></div></div>
+<span class="hint" style="opacity:.7">Códigos de teste: <b>HUM-OK1</b> (válido, teste Energia), <b>HUM-USADO</b> (já usado), qualquer outro = inválido</span></div></div>
 <script>
 const TESTS={
  hormonal:{name:"Hormonal",tag:"Sinto-me cansado, com o humor instável. Pode ser hormonal?",price:59,markers:["Testosterona total","Estradiol","SHBG","TSH","Cortisol"]},
@@ -89,7 +93,7 @@ return `<h1>Admin</h1>${flash()}<div class="card"><b>Laboratório</b><p class="s
 <p><select data-st="${k.id}" style="width:auto">${ESTADOS.map(e=>`<option value="${e}" ${e===k.status?"selected":""}>${ESTADO[e]}</option>`).join("")}</select> ${k.owner&&k.status!=="ready"?`<button class="btn lime" data-pub="${k.id}">Publicar resultados de exemplo</button>`:""}</p></div>`).join("")}`},
 };
 function kit(k){const t=TESTS[k.test];
-const rows=k.status==="ready"?`<div class="tbl"><table><tr><th>Marcador</th><th>Valor</th><th>Referência</th><th></th><th>Posição</th></tr>${k.res.map(([n,v,u,lo,hi])=>{const f=v<lo?"baixo":v>hi?"alto":"normal";const max=hi*1.4,pc=x=>Math.max(0,Math.min(100,x/max*100));return `<tr><td>${n}</td><td>${v} ${u}</td><td>${lo} a ${hi}</td><td class="${f}">${f}</td><td><div class="bar"><b style="left:${pc(lo)}%;width:${pc(hi)-pc(lo)}%"></b><i style="left:calc(${pc(v)}% - 2px)"></i></div></td></tr>`}).join("")}</table></div><p>${k.text}</p><div class="notice">Informação de saúde, não diagnóstico. Fala com o teu médico sobre estes valores. O relatório oficial vem assinado pelo laboratório.</div><button class="btn ghost" data-rep="1">Ver relatório assinado (PDF)</button>`:"";
+const rows=k.status==="ready"?`<div class="tbl res"><table><tr><th>Marcador</th><th>Valor</th><th>Referência</th><th></th><th>Posição</th></tr>${k.res.map(([n,v,u,lo,hi])=>{const f=v<lo?"baixo":v>hi?"alto":"normal";const max=hi*1.4,pc=x=>Math.max(0,Math.min(100,x/max*100));return `<tr><td>${n}</td><td>${v} ${u}</td><td>${lo} a ${hi}</td><td class="${f}">${f}</td><td><div class="bar"><b style="left:${pc(lo)}%;width:${pc(hi)-pc(lo)}%"></b><i style="left:calc(${pc(v)}% - 2px)"></i></div></td></tr>`}).join("")}</table></div><p>${k.text}</p><div class="notice">Informação de saúde, não diagnóstico. Fala com o teu médico sobre estes valores. O relatório oficial vem assinado pelo laboratório.</div><button class="btn ghost" data-rep="1">Ver relatório assinado (PDF)</button>`:"";
 const ex=k.status==="insufficient"?`<div class="err">A amostra não foi suficiente para o laboratório analisar. Podemos enviar um novo kit. Custo de reenvio: <span class="tag">7,50 a 10 € [a validar]</span>.</div><button class="btn" data-re="1">Pedir novo kit</button>`:"";
 const pr={sent:"Ainda não ativaste. Quando o kit chegar, ativa-o com o código do tubo.",activated:"Faz a colheita e envia a amostra no envelope incluído.",at_lab:"O laboratório recebeu a tua amostra.",analysing:"Resultados normalmente em 2 a 3 dias úteis."}[k.status]||"";
 return `<div class="card" style="margin-bottom:16px"><h3>${t.name} <span class="pill ${k.status==="insufficient"?"warn":""}">${ESTADO[k.status]}</span></h3><p class="sm">Código ${k.code}</p>${pr?`<p>${pr}</p>`:""}${ex}${rows}</div>`}

@@ -23,9 +23,27 @@ body{margin:0;font-family:'DM Sans',system-ui,sans-serif;color:#1b1d1a;backgroun
 .tag,.note,.fb{display:none!important}
 .blk{border-bottom:0!important}
 a{cursor:pointer}
+@media(max-width:760px){
+html,body{overflow-x:hidden}svg[style*="absolute"]{display:none!important}
+[style*="72px"]{padding-left:20px!important;padding-right:20px!important}
+.blk{padding:40px 20px!important}
+[style*="grid-template-columns"],.g2,.g3,.g4,.cmp,.vc,.vb,.st,.sc,.r,.q,.og,.hr{grid-template-columns:minmax(0,1fr)!important;gap:16px!important}
+.h,h1,h2,[style*="font-size:104px"],[style*="font-size:96px"],[style*="font-size:88px"],[style*="font-size:80px"],[style*="font-size:72px"],[style*="font-size:64px"],[style*="font-size:56px"]{font-size:clamp(30px,9.5vw,46px)!important;line-height:1.05!important}
+[style*="font-size:44px"],[style*="font-size:40px"],[style*="font-size:36px"]{font-size:28px!important}
+.p{font-size:16px!important}
+.hdr{height:auto!important;min-height:0!important;padding-top:12px!important;padding-bottom:12px!important;gap:10px!important}
+.hdr>div:nth-child(2){flex-wrap:nowrap!important;order:3;width:100%;gap:18px!important;overflow-x:auto;white-space:nowrap;padding-bottom:4px}
+[style*="position:absolute"]{position:static!important;width:auto!important;max-width:100%!important;transform:none!important}
+[style*="width:"][style*="px"]:not(img):not(svg){max-width:100%!important}
+img,svg{max-width:100%;height:auto}
+.btn,.btnl{min-height:44px}
+[style*="display:flex"]{flex-wrap:wrap}
+table,.tbl{display:block;overflow-x:auto}
+.cmp>div{padding:10px 12px}
+.ph{min-height:140px}
+}
 a{color:inherit}</style></head><body>
-<div style="width:100%;max-width:1280px;margin:0 auto;background:#fff">
-<div style="display:flex;justify-content:space-between;align-items:center;padding:0 72px;height:68px;border-bottom:1px solid #cfcbc0;flex-wrap:wrap;gap:16px"><div style="font-size:30px;font-weight:700;letter-spacing:-.09em">human<span style="color:#b84532">.</span></div><div class="sm">Navegação igual à Home · Os testes (ativo)</div><span class="btn">Encomendar</span></div>
+<div style="width:100%;max-width:1280px;margin:0 auto;background:#fff"><div class="hdr" style="display:flex;justify-content:space-between;align-items:center;padding:0 72px;height:72px;border-bottom:1px solid #cfcbc0;gap:24px;flex-wrap:wrap"><a data-go="Main" href="#" style="font-size:30px;font-weight:700;letter-spacing:-.09em;color:#1b1d1a;text-decoration:none">human<span style="color:#b84532">.</span></a><div style="display:flex;gap:30px;font-size:14px;font-weight:700"><a data-go="Testes" href="#" style="color:#1b1d1a;text-decoration:none">Os testes</a><a data-go="Funciona" href="#" style="color:#1b1d1a;text-decoration:none">Como funciona</a><a data-go="Relatorio" href="#" style="color:#1b1d1a;text-decoration:none">Relatório</a><a data-go="QuemSomos" href="#" style="color:#1b1d1a;text-decoration:none">Quem somos</a></div><div style="display:flex;align-items:center"><a data-go="entrar" href="#" id="hdrlogin" style="font-weight:700;font-size:14px;margin-right:18px;text-decoration:none">Entrar</a><a class="btn" data-go="Testes" href="#" id="hdrbtn">Encomendar</a></div></div>
 <div class="blk" style="background:#d8e885">
 <div class="tag">00 · Entrada</div>
 <h1 class="d" style="font-size:64px;max-width:760px">Descobre que teste <span style="box-shadow:inset 0 -.3em 0 #fff">pode fazer sentido</span> para ti.</h1>
@@ -34,7 +52,7 @@ a{color:inherit}</style></head><body>
 </div>
 <div class="blk"><div class="tag">01 · Pergunta 1 de 5</div><div class="bar"><i style="width:20%"></i></div>
 <div class="q"><div><h2 class="d" style="font-size:40px">O que anda a pesar mais nos teus dias?</h2><p class="sm" style="margin-top:12px">Escolhe o que mais se aplica.</p></div>
-<div><div class="og" style="margin-top:0"><div class="opt">Acordo cansado e arrasto-me o dia todo</div><div class="opt">Perdi a faísca: libido, humor, motivação</div><div class="opt">Quero cuidar do coração e do açúcar no sangue</div><div class="opt">Quero ter certezas sobre saúde sexual</div><div class="opt">Não sei. Só quero perceber como estou</div></div></div></div>
+<div><div class="og" style="margin-top:0"><div class="opt">Acordo cansado e arrasto-me o dia todo</div><div class="opt">Perdi a faísca: libido, humor, motivação</div><div class="opt">Quero cuidar do coração e do açúcar no sangue</div><div class="opt">Não sei. Só quero perceber como estou</div></div></div></div>
 <div class="note" style="margin-top:20px;max-width:700px">Linguagem de vida real, não de sintoma clínico. Cada opção aponta para um teste: Energia, Hormonal, Coração e metabolismo, Saúde sexual. A última leva a uma sugestão geral.</div></div>
 <div class="blk"><div class="tag">02 · Pergunta 2 de 5</div><div class="bar"><i style="width:40%"></i></div>
 <div class="q"><div><h2 class="d" style="font-size:40px">Há quanto tempo é assim?</h2><p class="sm" style="margin-top:12px">O tempo diz-nos se vale a pena medir.</p></div>

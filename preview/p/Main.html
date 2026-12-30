@@ -28,9 +28,28 @@ body{margin:0;font-family:'DM Sans',system-ui,sans-serif;color:#1b1d1a;backgroun
 .tag,.note,.fb{display:none!important}
 .blk{border-bottom:0!important}
 a{cursor:pointer}
+@media(max-width:760px){
+html,body{overflow-x:hidden}svg[style*="absolute"]{display:none!important}
+[style*="72px"]{padding-left:20px!important;padding-right:20px!important}
+.blk{padding:40px 20px!important}
+[style*="grid-template-columns"],.g2,.g3,.g4,.cmp,.vc,.vb,.st,.sc,.r,.q,.og,.hr{grid-template-columns:minmax(0,1fr)!important;gap:16px!important}
+.h,h1,h2,[style*="font-size:104px"],[style*="font-size:96px"],[style*="font-size:88px"],[style*="font-size:80px"],[style*="font-size:72px"],[style*="font-size:64px"],[style*="font-size:56px"]{font-size:clamp(30px,9.5vw,46px)!important;line-height:1.05!important}
+[style*="font-size:44px"],[style*="font-size:40px"],[style*="font-size:36px"]{font-size:28px!important}
+.p{font-size:16px!important}
+.hdr{height:auto!important;min-height:0!important;padding-top:12px!important;padding-bottom:12px!important;gap:10px!important}
+.hdr>div:nth-child(2){flex-wrap:nowrap!important;order:3;width:100%;gap:18px!important;overflow-x:auto;white-space:nowrap;padding-bottom:4px}
+[style*="position:absolute"]{position:static!important;width:auto!important;max-width:100%!important;transform:none!important}
+[style*="width:"][style*="px"]:not(img):not(svg){max-width:100%!important}
+img,svg{max-width:100%;height:auto}
+.btn,.btnl{min-height:44px}
+[style*="display:flex"]{flex-wrap:wrap}
+table,.tbl{display:block;overflow-x:auto}
+.cmp>div{padding:10px 12px}
+.ph{min-height:140px}
+}
 a{color:inherit}</style></head><body>
 <div style="width:100%;max-width:1280px;margin:0 auto;background:#fff">
-<div style="display:flex;justify-content:space-between;align-items:center;padding:0 72px;height:72px;border-bottom:1px solid #cfcbc0;gap:24px;flex-wrap:wrap">
+<div class="hdr" style="display:flex;justify-content:space-between;align-items:center;padding:0 72px;height:72px;border-bottom:1px solid #cfcbc0;gap:24px;flex-wrap:wrap">
 <a data-go="Main" href="#" style="font-size:30px;font-weight:700;letter-spacing:-.09em;color:#1b1d1a;text-decoration:none">human<span style="color:#b84532">.</span></a>
 <div style="display:flex;gap:30px;font-size:14px;font-weight:700"><a data-go="Testes" href="#" style="color:#1b1d1a;text-decoration:none;">Os testes</a><a data-go="Funciona" href="#" style="color:#1b1d1a;text-decoration:none;">Como funciona</a><a data-go="Relatorio" href="#" style="color:#1b1d1a;text-decoration:none;">Relatório</a><a data-go="QuemSomos" href="#" style="color:#1b1d1a;text-decoration:none;">Quem somos</a></div>
 <div style="display:flex;align-items:center"><a data-go="entrar" href="#" id="hdrlogin" style="font-weight:700;font-size:14px;margin-right:18px;text-decoration:none">Entrar</a><a class="btn" data-go="Testes" href="#" id="hdrbtn">Encomendar</a></div>

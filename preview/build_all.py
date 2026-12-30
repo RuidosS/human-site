@@ -18,6 +18,9 @@ def sexual(html):
     for t in soup.find_all(string=re.compile(r'/ 04')): t.replace_with(str(t).replace('/ 04','/ 03'))
     for t in soup.find_all(string=re.compile(r'05\+ A caminho')):
         t.replace_with('04+ A caminho: saúde sexual, hormonal feminino, tiroide…')
+    for t in soup.find_all(string=re.compile(r'certezas sobre saúde sexual|Saúde sexual\b.*infeç')):
+        p=t.find_parent(class_='opt')
+        if p: p.decompose()
     # grelhas de 4 cartões passam a 3
     for g in soup.find_all(style=re.compile(r'repeat\(4')):
         kids=[c for c in g.find_all(recursive=False)]
@@ -27,7 +30,10 @@ def sexual(html):
         if len(kids)==3: g['style']=(g.get('style','')+';grid-template-columns:repeat(3,minmax(0,1fr))')
     return str(soup)
 
+HDR='<div style="display:flex;justify-content:space-between;align-items:center;padding:0 72px;height:72px;border-bottom:1px solid #cfcbc0;gap:24px;flex-wrap:wrap"><a data-go="Main" href="#" style="font-size:30px;font-weight:700;letter-spacing:-.09em;color:#1b1d1a;text-decoration:none">human<span style="color:#b84532">.</span></a><div style="display:flex;gap:30px;font-size:14px;font-weight:700"><a data-go="Testes" href="#" style="color:#1b1d1a;text-decoration:none">Os testes</a><a data-go="Funciona" href="#" style="color:#1b1d1a;text-decoration:none">Como funciona</a><a data-go="Relatorio" href="#" style="color:#1b1d1a;text-decoration:none">Relatório</a><a data-go="QuemSomos" href="#" style="color:#1b1d1a;text-decoration:none">Quem somos</a></div><a class="btn" data-go="Testes" href="#">Encomendar</a></div>'
 def launch(html):
+    if PAGE[0] in ('Quiz','Relatorio'):
+        html=fakehdr(html)
     soup=BeautifulSoup(html,'html.parser')
     # 1. bandas de lista de espera
     for h in soup.find_all(['h2','h1'],string=re.compile(r'Sê dos primeiros')):
@@ -62,6 +68,10 @@ def launch(html):
             a['id']='hdrbtn'; a['data-go']='Testes'
             l=soup.new_tag('a',id='hdrlogin',href='#'); l['data-go']='entrar'; l['style']='font-weight:700;font-size:14px;margin-right:18px;text-decoration:none'; l.string='Entrar'
             w=soup.new_tag('div',style='display:flex;align-items:center'); a.insert_before(w); w.append(l); w.append(a.extract()); break
+    root=soup.find('div',style=re.compile('max-width:1280px'))
+    if root:
+        f=root.find('div',recursive=False)
+        if f and 'display:flex' in (f.get('style') or '') and re.search(r'height:\d+px',f.get('style') or ''): f['class']=f.get('class',[])+['hdr']
     if not soup.find(id='hdrbtn'):
         a=soup.find('a',class_='btn')
         if a and a.find_previous(['h1','h2']) is None:
@@ -70,6 +80,14 @@ def launch(html):
             w=soup.new_tag('div',style='display:flex;align-items:center'); a.insert_before(w); w.append(l); w.append(a.extract())
     return str(soup)
 PAGE=['']
+def fakehdr(html):
+    soup=BeautifulSoup(html,'html.parser')
+    root=soup.find('div',style=re.compile('max-width:1280px'))
+    for d in root.find_all('div',recursive=False)[:1]:
+        if 'Navegação igual' in d.get_text(): d.decompose()
+    root.insert(0,BeautifulSoup(HDR,'html.parser'))
+    return str(soup)
+
 def hdr(html):
     soup=BeautifulSoup(html,'html.parser')
     for a in soup.find_all('a',class_='btn'):
