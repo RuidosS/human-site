@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-PT"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>human. pré-visualização</title>
+<meta name="claude:search" content="Pré-visualização privada do site human., uma marca portuguesa de análises ao sangue em casa. Navega pelas páginas, entra com utilizadores de demonstração, ativa um kit, vê resultados de exemplo e o painel de administração. Todos os dados são fictícios.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700;800&display=swap">
+<style>
+:root{--paper:#f4f1ea;--sand:#ebe6da;--card:#fbfaf6;--ink:#1b1d1a;--line:#cfcbc0;--lime:#d8e885;--red:#b84532;--muted:#51544b;color-scheme:light}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;padding-bottom:140px}
+</style></head><body>
+<style>
+a{color:inherit;cursor:pointer}h1,h2,h3{font-weight:800;line-height:1.1;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(2rem,6vw,3.4rem)}h2{font-size:1.5rem;margin-top:1.6em}h3{font-size:1.15rem}
+.wrap{max-width:960px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+header.top{border-bottom:1px solid var(--line)}header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.logo{font-weight:800;font-size:1.4rem;text-decoration:none}nav{display:flex;gap:18px;font-size:.95rem}nav a{text-decoration:none;border-bottom:2px solid transparent}nav a:hover{border-color:var(--ink)}
+.banner{background:var(--red);color:#fff;padding:10px 16px;text-align:center;font-size:.95rem}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px;min-width:0}
+.btn{display:inline-block;background:var(--ink);color:var(--paper);border:0;border-radius:6px;padding:12px 20px;min-height:44px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.lime{background:var(--lime);color:var(--ink)}.btn.ghost{background:none;color:var(--ink);border:1px solid var(--ink)}.btn:disabled{opacity:.4;cursor:not-allowed}
+input,select,textarea{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;font:inherit;color:var(--ink)}
+input[type=checkbox],input[type=radio]{width:24px;min-height:24px;flex:none}
+label{display:block;font-weight:700;font-size:.9rem;margin:14px 0 4px}label.row{display:flex;gap:10px;font-weight:400;align-items:flex-start}
+.sm{font-size:.85rem;color:var(--muted)}.notice{background:var(--sand);border-left:4px solid var(--ink);padding:12px 16px;font-size:.9rem;margin:16px 0}
+.err{background:#f6e3df;border-left:4px solid var(--red);padding:12px 16px;margin:16px 0}.ok{background:#eef5c8;border-left:4px solid var(--ink);padding:12px 16px;margin:16px 0}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--lime);font-size:.8rem;font-weight:700;vertical-align:middle}.pill.warn{background:#f6e3df}
+.tbl{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:480px}td,th{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+main{padding-top:32px;padding-bottom:48px}footer{border-top:1px solid var(--line);padding:24px 0;font-size:.85rem;color:var(--muted)}
+.alto,.baixo{color:var(--red);font-weight:800}.normal{color:#3d6b2a;font-weight:700}
+.bar{position:relative;height:10px;background:var(--sand);border-radius:5px;min-width:120px}.bar i{position:absolute;top:-3px;width:4px;height:16px;background:var(--ink);border-radius:2px}.bar b{position:absolute;top:0;height:10px;background:var(--lime);border-radius:5px}
+.demo{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:var(--paper);padding:10px max(16px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom));font-size:.85rem;z-index:9}
+.demo .in{max-width:960px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.demo select{width:auto;min-height:36px;padding:4px 8px;background:#333;color:#fff;border-color:#666}.demo label.row{margin:0;font-size:.85rem}.demo b{color:var(--lime)}
+.pay{display:grid;gap:8px}.pay label.row{border:1px solid var(--line);border-radius:6px;padding:12px;background:#fff;align-items:center}
+.steps{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:16px 0;padding:0;list-style:none;counter-reset:s}.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px}.steps li::before{content:counter(s);display:block;font-weight:800;font-size:1.8rem;font-family:"Barlow Condensed",sans-serif}
+.hd{display:flex;justify-content:space-between;align-items:center;padding:0 72px;height:72px;border-bottom:1px solid var(--line);gap:24px;flex-wrap:wrap;background:#fff}
+.hd .lg{font-size:30px;font-weight:700;letter-spacing:-.09em;text-decoration:none}.hd .nv{display:flex;gap:30px;font-size:14px;font-weight:700}.hd .nv a{text-decoration:none}
+.ft{background:var(--ink);color:#d9dccf;padding:40px 0;font-size:14px;margin-top:40px}.ft b{color:#fff}.ft a{color:#d9dccf}
+main{padding-left:56px;padding-right:56px}body{background:#fff}
+h1{letter-spacing:-.055em;font-weight:700}h2{letter-spacing:-.03em;font-weight:700}.card{border-radius:10px}.wrap{max-width:1280px}
+@media(max-width:700px){.hd{padding:0 16px}main{padding-left:0;padding-right:0}}
+.tag{background:#fff3a3;padding:0 4px;border-radius:3px;font-size:.85em}
+</style>
+<iframe id="fr" title="human." style="width:100%;border:0;display:block;min-height:700px;background:#fff"></iframe><div id="app" hidden></div>
+<div class="demo"><div class="in"><b>DEMO · dados fictícios</b>
+<label class="row" style="align-items:center">Utilizador <select id="who"></select></label>
+<label class="row" style="align-items:center"><input type="checkbox" id="lab"> Laboratório fechado</label>
+<span style="opacity:.7">Códigos de teste: <b>HUM-OK1</b> (válido, teste Energia), <b>HUM-USADO</b> (já usado), qualquer outro = inválido</span></div></div>
+<script>
+const TESTS={
+ hormonal:{name:"Hormonal",tag:"Sinto-me cansado, com o humor instável. Pode ser hormonal?",price:59,markers:["Testosterona total","Estradiol","SHBG","TSH","Cortisol"]},
+ energia:{name:"Energia",tag:"Cansaço constante. Ferro, vitaminas ou tiroide?",price:49,markers:["Ferritina","Vitamina D","Vitamina B12","Folato","Hemoglobina","TSH","PCR"]},
+ coracao:{name:"Coração",tag:"Colesterol e risco cardiovascular.",price:49,markers:["Colesterol total","LDL","HDL","Triglicéridos","HbA1c"]}};
+const ESTADO={sent:"A caminho",activated:"Ativado: envia a amostra",at_lab:"Recebido no laboratório",analysing:"Em análise",ready:"Resultados prontos",insufficient:"Amostra insuficiente"};
+const ESTADOS=Object.keys(ESTADO);
+const USERS={none:{label:"Sem login"},marta:{label:"Marta (resultados prontos)",email:"marta@exemplo.pt"},joao:{label:"João (kit em análise)",email:"joao@exemplo.pt"},ana:{label:"Ana (amostra insuficiente)",email:"ana@exemplo.pt"},novo:{label:"Cliente novo (sem kits)",email:"novo@exemplo.pt"},admin:{label:"Admin (Rui)",email:"rui@human.pt",admin:true}};
+const S={user:"none",lab:false,flash:null,
+ kits:[
+  {id:1,code:"HUM-4F7K2",test:"energia",owner:"marta",status:"ready",pub:true,
+   res:[["Ferritina",18,"ng/mL",30,300],["Vitamina D",22,"ng/mL",30,100],["Vitamina B12",410,"pg/mL",200,900],["Folato",8,"ng/mL",4,20],["Hemoglobina",12.8,"g/dL",12,16],["TSH",2.1,"mUI/L",0.4,4],["PCR",0.4,"mg/L",0,5]],
+   text:"Ferritina e vitamina D abaixo da referência. Isto costuma estar associado a cansaço. Leva este relatório ao teu médico e pergunta se faz sentido repetir a análise ou avaliar suplementação. Os restantes valores estão dentro da referência."},
+  {id:2,code:"HUM-9C3PQ",test:"hormonal",owner:"joao",status:"analysing",pub:false,res:[],text:""},
+  {id:3,code:"HUM-2B8XD",test:"coracao",owner:"ana",status:"insufficient",pub:false,res:[],text:""},
+  {id:4,code:"HUM-OK1",test:"energia",owner:null,status:"sent",pub:false,res:[],text:""}],
+ orders:[{id:1,test:"energia",st:"paid",who:"marta",d:"2026-12-02"},{id:2,test:"hormonal",st:"paid",who:"joao",d:"2026-12-10"}]};
+const $=s=>document.querySelector(s);const me=()=>USERS[S.user];const eur=n=>n.toFixed(2).replace(".",",")+" €";
+const lab=()=>S.lab?`<div class="banner">O laboratório está em pausa de Natal. Ativações suspensas até 4 de janeiro de 2027, às 00:00 (hora de Lisboa).</div>`:"";
+const go=h=>{location.hash=h};
+function flash(){const f=S.flash;S.flash=null;return f?`<div class="${f[0]}">${f[1]}</div>`:""}
+function shell(body){const u=me();return lab()+`<div class="hd"><a class="lg" href="#Main">human<span style="color:#b84532">.</span></a><div class="nv"><a href="#Testes">Os testes</a><a href="#Funciona">Como funciona</a><a href="#Relatorio">Relatório</a><a href="#QuemSomos">Quem somos</a></div>${u.email?`<a class="btn" href="#conta">A minha conta</a>`:`<a class="btn" href="#entrar">Entrar</a>`}</div><div class="wrap"><main>${body}</main></div><div class="ft"><div class="wrap"><b style="font-size:28px;letter-spacing:-.09em">human<span style="color:#b84532">.</span></b><p>As análises são feitas por laboratório parceiro. A human. dá informação de saúde, não diagnóstico, e não substitui o teu médico.</p><p><a href="#Legal">Legal e privacidade</a> · <a href="#Contactos">Contactos</a> · <a href="#Funciona">Como funciona</a></p></div></div>`}
+const P={
+entrar:()=>{const q=S.sent;return `<div style="max-width:420px"><h1>Entrar</h1>${flash()}${q?`<div class="ok">Enviámos um link para <b>${q}</b>. Abre-o neste dispositivo. Se não chegar em 2 minutos, vê o spam.</div><p><button class="btn lime" id="open">Simular: abrir o link do email</button> <button class="btn ghost" id="expire">Simular: link expirado</button></p>`:`<form id="f"><label for="em">Email</label><input id="em" type="email" required value="marta@exemplo.pt"><p class="sm">Sem palavra-passe: enviamos-te um link de acesso.</p><button class="btn" type="submit">Enviar link</button></form>`}</div>`},
+ativar:()=>{const u=me();if(!u.email)return `<h1>Ativar kit</h1><p>Primeiro entra com o teu email.</p><a class="btn" href="#entrar">Entrar</a>`;
+return `<div style="max-width:480px"><h1>Ativar kit</h1>${S.lab?`<div class="err">O laboratório está em pausa de Natal. Ativações suspensas até 4 de janeiro de 2027, às 00:00 (hora de Lisboa).</div>`:""}${flash()}<form id="f">
+<label for="n1">Nome</label><input id="n1" required><label for="n2">Apelido</label><input id="n2" required><label for="ag">Idade</label><input id="ag" type="number" min="18" max="120" required><label for="sx">Sexo</label><select id="sx"><option>Feminino</option><option>Masculino</option></select>
+<label for="cd">Código do kit</label><input id="cd" required placeholder="HUM-XXXXX"><label for="ts">Teste</label><select id="ts">${Object.entries(TESTS).map(([c,t])=>`<option value="${c}">${t.name}</option>`).join("")}</select>
+<label class="row" for="cs"><input type="checkbox" id="cs"><span>Autorizo o tratamento dos meus dados de saúde para realizar a análise e mostrar-me os resultados, e aceito os <a href="#legal">termos</a>. Posso retirar o consentimento na minha conta.</span></label><p class="sm">Tens de ter 18 anos ou mais.</p>
+<button class="btn" type="submit" ${S.lab?"disabled":""}>Ativar</button></form></div>`},
+conta:()=>{const u=me();if(!u.email)return P.entrar();const ks=S.kits.filter(k=>k.owner===S.user);
+return `<h1>A minha conta</h1><p class="sm">${u.email}</p>${flash()}${u.admin?`<p><a class="btn lime" href="#admin">Painel admin</a></p>`:""}<h2>Os meus kits</h2>${ks.length?ks.map(kit).join(""):`<p>Ainda não tens kits. <a href="#ativar"><u>Ativar um kit</u></a> ou <a href="#home"><u>ver os testes</u></a>.</p>`}
+<h2>Dados e privacidade</h2><p><button class="btn ghost" id="cons">Retirar consentimento</button> <button class="btn ghost" id="dl">Descarregar os meus dados</button> <button class="btn ghost" id="del">Apagar a minha conta</button> <button class="btn ghost" id="out">Sair</button></p>`},
+admin:()=>{if(!me().admin)return `<h1>Sem acesso</h1><p>Esta página é só para administradores.</p>`;
+return `<h1>Admin</h1>${flash()}<div class="card"><b>Laboratório</b><p class="sm">Fecha para bloquear ativações. Aparece o banner no site todo.</p><button class="btn" id="tg">${S.lab?"Reabrir laboratório":"Fechar laboratório"}</button></div>
+<h2>Encomendas</h2><div class="tbl"><table><tr><th>Data</th><th>Teste</th><th>Estado</th><th>Cliente</th></tr>${S.orders.map(o=>`<tr><td>${o.d}</td><td>${TESTS[o.test].name}</td><td>${o.st}</td><td>${USERS[o.who]?.email||"–"}</td></tr>`).join("")}</table></div>
+<h2>Kits</h2>${S.kits.map(k=>`<div class="card" style="margin-bottom:12px"><b>${k.code}</b> · ${TESTS[k.test].name} · <span class="pill">${ESTADO[k.status]}</span> ${k.owner?"· "+USERS[k.owner].email:"· sem dono"}
+<p><select data-st="${k.id}" style="width:auto">${ESTADOS.map(e=>`<option value="${e}" ${e===k.status?"selected":""}>${ESTADO[e]}</option>`).join("")}</select> ${k.owner&&k.status!=="ready"?`<button class="btn lime" data-pub="${k.id}">Publicar resultados de exemplo</button>`:""}</p></div>`).join("")}`},
+};
+function kit(k){const t=TESTS[k.test];
+const rows=k.status==="ready"?`<div class="tbl"><table><tr><th>Marcador</th><th>Valor</th><th>Referência</th><th></th><th>Posição</th></tr>${k.res.map(([n,v,u,lo,hi])=>{const f=v<lo?"baixo":v>hi?"alto":"normal";const max=hi*1.4,pc=x=>Math.max(0,Math.min(100,x/max*100));return `<tr><td>${n}</td><td>${v} ${u}</td><td>${lo} a ${hi}</td><td class="${f}">${f}</td><td><div class="bar"><b style="left:${pc(lo)}%;width:${pc(hi)-pc(lo)}%"></b><i style="left:calc(${pc(v)}% - 2px)"></i></div></td></tr>`}).join("")}</table></div><p>${k.text}</p><div class="notice">Informação de saúde, não diagnóstico. Fala com o teu médico sobre estes valores. O relatório oficial vem assinado pelo laboratório.</div><button class="btn ghost" data-rep="1">Ver relatório assinado (PDF)</button>`:"";
+const ex=k.status==="insufficient"?`<div class="err">A amostra não foi suficiente para o laboratório analisar. Podemos enviar um novo kit. Custo de reenvio: <span class="tag">7,50 a 10 € [a validar]</span>.</div><button class="btn" data-re="1">Pedir novo kit</button>`:"";
+const pr={sent:"Ainda não ativaste. Quando o kit chegar, ativa-o com o código do tubo.",activated:"Faz a colheita e envia a amostra no envelope incluído.",at_lab:"O laboratório recebeu a tua amostra.",analysing:"Resultados normalmente em 2 a 3 dias úteis."}[k.status]||"";
+return `<div class="card" style="margin-bottom:16px"><h3>${t.name} <span class="pill ${k.status==="insufficient"?"warn":""}">${ESTADO[k.status]}</span></h3><p class="sm">Código ${k.code}</p>${pr?`<p>${pr}</p>`:""}${ex}${rows}</div>`}
+function comprar(c){const t=TESTS[c];const st=S.buy||{};
+if(st.done)return `<div style="max-width:520px"><h1>${st.method==="multibanco"?"Aguardamos o pagamento":"Pagamento confirmado"}</h1>${st.method==="multibanco"?`<div class="card"><p>Paga no multibanco ou homebanking:</p><p><b>Entidade</b> 21111<br><b>Referência</b> 123 456 789<br><b>Valor</b> ${eur(t.price)}</p><p class="sm">Enviamos o kit assim que recebermos o pagamento. (valores de exemplo)</p></div>`:`<div class="ok">Recebemos o teu pagamento de ${eur(t.price)}. Enviámos a confirmação por email e o kit segue em 1 a 3 dias úteis.</div>`}<p><a class="btn" href="#conta">Ir para a minha conta</a></p></div>`;
+if(st.fail)return `<div style="max-width:520px"><h1>O pagamento falhou</h1><div class="err">O banco recusou o pagamento. Não cobrámos nada. Tenta outro método.</div><p><button class="btn" id="retry">Tentar outra vez</button></p></div>`;
+if(!me().email)return `<h1>Comprar ${t.name}</h1><p>Primeiro entra com o teu email.</p><a class="btn" href="#entrar">Entrar</a>`;
+return `<div style="max-width:520px"><h1>Comprar ${t.name}</h1>${flash()}<p class="sm">Entregas em Portugal continental. Madeira e Açores: em breve.</p>
+<form id="f"><label for="a1">Nome</label><input id="a1" required><label for="a2">Morada</label><input id="a2" required><label for="a3">Código postal</label><input id="a3" pattern="\\d{4}-\\d{3}" placeholder="1000-001" required><label for="a4">Cidade</label><input id="a4" required><label for="a5">Telemóvel</label><input id="a5" type="tel" required>
+<label class="row" for="sb"><input type="checkbox" id="sb"><span>Quero repetir o teste ao fim de 6 meses (10% de desconto). Cancelas quando quiseres. Só renova automaticamente com cartão ou PayPal.</span></label>
+<h2 style="margin-top:1em">Pagamento</h2><div class="pay"><label class="row"><input type="radio" name="pm" value="cartao" checked>Cartão de crédito ou débito</label><label class="row"><input type="radio" name="pm" value="mbway">MB WAY</label><label class="row"><input type="radio" name="pm" value="multibanco">Multibanco</label><label class="row"><input type="radio" name="pm" value="paypal">PayPal</label></div>
+<p style="font-size:1.2rem;font-weight:800">Total ${eur(t.price)}</p><p class="sm">Direito de livre resolução de 14 dias só para kits fechados. Ver <a href="#legal">termos</a>.</p>
+<button class="btn" type="submit">Pagar</button> <button class="btn ghost" type="button" id="failbtn">Simular falha</button></form></div>`}
+const MK=new Set(["Main","Testes","Teste","TesteEnergia","TesteCoracao","Funciona","Relatorio","Quiz","QuemSomos","Contactos","Legal","Estados"]);
+const ALIAS={AtivarKit:"ativar",Conta:"conta",Entrar:"entrar",home:"Main"};
+function render(){let h=(location.hash||"#Main").slice(1);if(ALIAS[h])return go(ALIAS[h]);
+const fr=$("#fr"),app=$("#app");
+if(MK.has(h)){app.hidden=true;fr.hidden=false;const src="p/"+h+".html";if(fr.dataset.src!==src){fr.dataset.src=src;fr.src=src}window.scrollTo(0,0);return}
+fr.hidden=true;app.hidden=false;let body;
+if(h.startsWith("comprar-"))body=comprar(h.slice(8));else if(P[h])body=P[h]();else body=`<h1>Página não encontrada</h1><p>Esta página não existe. <a href="#Main"><u>Voltar ao início</u></a></p>`;
+app.innerHTML=shell(body);bind(h);window.scrollTo(0,0)}
+addEventListener("message",e=>{const d=e.data||{};if(d.h){$("#fr").style.height=d.h+"px"}else if(d.go){go(ALIAS[d.go]||d.go)}else if(d.ready){$("#fr").contentWindow.postMessage({user:!!me().email},"*")}});
+
+function bind(h){const f=$("#f");
+if(h==="entrar"){if(f)f.onsubmit=e=>{e.preventDefault();S.sent=$("#em").value;render()};
+$("#open")&&($("#open").onclick=()=>{const e=S.sent,k=Object.keys(USERS).find(x=>USERS[x].email===e);S.user=k||"novo";if(!k)USERS.novo.email=e;S.sent=null;sync();go("conta");render()});
+$("#expire")&&($("#expire").onclick=()=>{S.sent=null;S.flash=["err","O link expirou. Pede um novo abaixo."];render()})}
+if(h==="ativar"&&f)f.onsubmit=e=>{e.preventDefault();const E=(m)=>{S.flash=["err",m];render()};
+if(S.lab)return E("O laboratório está em pausa. Guarda o kit e volta quando reabrir.");if(!$("#cs").checked)return E("Precisamos do teu consentimento para tratar os teus dados de saúde.");
+const code=$("#cd").value.trim().toUpperCase(),k=S.kits.find(x=>x.code===code);
+if(code==="HUM-USADO"||(k&&k.owner&&k.owner!==S.user))return E("Este código já foi ativado.");if(!k)return E("Este código não existe. Confirma as letras e números que estão no tubo.");
+if(k.test!==$("#ts").value)return E("O teste escolhido não corresponde a este kit.");k.owner=S.user;k.status="activated";S.flash=["ok","Kit ativado. Faz a colheita e envia a amostra no envelope incluído."];go("conta")};
+if(h==="conta"){const b=(i,fn)=>$(i)&&($(i).onclick=fn);b("#out",()=>{S.user="none";sync();go("home");render()});
+b("#cons",()=>{S.flash=["ok","Consentimento retirado. Não vamos tratar novos dados de saúde."];render()});b("#dl",()=>{S.flash=["ok","Pedido recebido. Enviamos-te os teus dados por email em 30 dias (demo)."];render()});
+b("#del",()=>{S.kits.forEach(k=>{if(k.owner===S.user)k.owner=null});S.flash=["ok","Conta apagada (demo)."];S.user="none";sync();go("home");render()});
+document.querySelectorAll("[data-rep]").forEach(x=>x.onclick=()=>{S.flash=["ok","O PDF do relatório assinado abriria aqui (demo)."];render()});document.querySelectorAll("[data-re]").forEach(x=>x.onclick=()=>{S.flash=["ok","Pedido de novo kit registado (demo)."];render()})}
+if(h==="admin"){$("#tg")&&($("#tg").onclick=()=>{S.lab=!S.lab;sync();S.flash=["ok",S.lab?"Laboratório fechado. Banner visível em todo o site.":"Laboratório reaberto."];render()});
+document.querySelectorAll("[data-st]").forEach(x=>x.onchange=()=>{S.kits.find(k=>k.id==x.dataset.st).status=x.value;render()});
+document.querySelectorAll("[data-pub]").forEach(x=>x.onclick=()=>{const k=S.kits.find(k=>k.id==x.dataset.pub);k.status="ready";k.res=[["Marcador A",5,"u",1,10],["Marcador B",14,"u",1,10]];k.text="Texto de ação de exemplo.";S.flash=["ok","Resultados publicados. O cliente já os vê."];render()})}
+if(h.startsWith("comprar-")){const c=h.slice(8);if(f){f.onsubmit=e=>{e.preventDefault();const m=f.pm.value;S.buy={done:1,method:m};S.kits.push({id:Date.now(),code:"HUM-"+Math.random().toString(36).slice(2,7).toUpperCase(),test:c,owner:S.user,status:"sent",pub:false,res:[],text:""});render()};$("#failbtn").onclick=()=>{S.buy={fail:1};render()}}
+$("#retry")&&($("#retry").onclick=()=>{S.buy=null;render()})}}
+function sync(){$("#who").value=S.user;$("#lab").checked=S.lab}
+$("#who").innerHTML=Object.entries(USERS).map(([k,u])=>`<option value="${k}">${u.label}</option>`).join("");
+$("#who").onchange=e=>{S.user=e.target.value;S.sent=null;S.buy=null;render()};$("#lab").onchange=e=>{S.lab=e.target.checked;render()};
+addEventListener("hashchange",()=>{if(!location.hash.startsWith("#comprar-"))S.buy=null;render()});render();
+</script></body></html>
