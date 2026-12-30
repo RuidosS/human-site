@@ -26,6 +26,50 @@ def sexual(html):
         kids=g.find_all(recursive=False)
         if len(kids)==3: g['style']=(g.get('style','')+';grid-template-columns:repeat(3,minmax(0,1fr))')
     return str(soup)
+
+def launch(html):
+    soup=BeautifulSoup(html,'html.parser')
+    # 1. bandas de lista de espera
+    for h in soup.find_all(['h2','h1'],string=re.compile(r'Sê dos primeiros')):
+        el=h
+        while el.parent is not None and el.parent.name not in ('body','[document]') and len([c for c in el.parent.find_all(recursive=False)])<4: el=el.parent
+        el.decompose()
+    # 2. caixa de "fase 1"
+    for t in soup.find_all(string=re.compile(r'FASE 1')):
+        c=t.find_parent(class_='card')
+        if c: c.decompose()
+    # 3. textos de modo lançamento
+    for t in soup.find_all(string=re.compile(r'Entrar na lista de espera')): t.replace_with('Escolher o meu teste')
+    for t in soup.find_all(string=re.compile(r'Entrar na lista')): t.replace_with(str(t).replace('Entrar na lista','Encomendar'))
+    for t in soup.find_all(string=re.compile(r'Encomendar · fase 2')): t.replace_with('Encomendar')
+    # 4. destinos: Encomendar -> checkout do teste do cartão; senão Os testes
+    for a in soup.find_all('a'):
+        txt=a.get_text(strip=True)
+        if txt=='Encomendar':
+            ctx=''
+            c=a.find_parent(class_='card')
+            if c: ctx=c.get_text(' ')
+            page=PAGE[0]
+            code={'Teste':'hormonal','TesteEnergia':'energia','TesteCoracao':'coracao'}.get(page)
+            if not code:
+                code='hormonal' if re.search(r'Hormonal|hormonal',ctx) else 'energia' if re.search(r'Energia|ENERGIA',ctx) else 'coracao' if re.search(r'Cora',ctx) else None
+            a['data-go']=('comprar-'+code) if code else 'Testes'; a['href']='#'
+        if txt=='Escolher o meu teste': a['data-go']='Testes'; a['href']='#'
+    for a in soup.find_all('a',href='#lista'): a['data-go']='Testes'
+    # 5. links de login: link "Entrar" antes do botão do cabeçalho
+    for a in soup.find_all('a',class_='btn'):
+        if a.get_text(strip=True)=='Encomendar' and a.find_previous(['h1','h2']) is None:
+            a['id']='hdrbtn'; a['data-go']='Testes'
+            l=soup.new_tag('a',id='hdrlogin',href='#'); l['data-go']='entrar'; l['style']='font-weight:700;font-size:14px;margin-right:18px;text-decoration:none'; l.string='Entrar'
+            w=soup.new_tag('div',style='display:flex;align-items:center'); a.insert_before(w); w.append(l); w.append(a.extract()); break
+    if not soup.find(id='hdrbtn'):
+        a=soup.find('a',class_='btn')
+        if a and a.find_previous(['h1','h2']) is None:
+            a.string='Encomendar'; a['id']='hdrbtn'; a['data-go']='Testes'
+            l=soup.new_tag('a',id='hdrlogin',href='#'); l['data-go']='entrar'; l['style']='font-weight:700;font-size:14px;margin-right:18px;text-decoration:none'; l.string='Entrar'
+            w=soup.new_tag('div',style='display:flex;align-items:center'); a.insert_before(w); w.append(l); w.append(a.extract())
+    return str(soup)
+PAGE=['']
 def hdr(html):
     soup=BeautifulSoup(html,'html.parser')
     for a in soup.find_all('a',class_='btn'):
@@ -33,11 +77,12 @@ def hdr(html):
             a['id']='hdrbtn'; a['data-go']='entrar'; a.string='Entrar'; break
     return str(soup)
 MSG="""<script>
-addEventListener('message',function(e){var d=e.data||{};if(d.user!==undefined){var b=document.getElementById('hdrbtn');if(b){b.textContent=d.user?'A minha conta':'Entrar';b.setAttribute('data-go',d.user?'conta':'entrar')}}});
+addEventListener('message',function(e){var d=e.data||{};if(d.user!==undefined){var l=document.getElementById('hdrlogin');if(l){l.textContent=d.user?'A minha conta':'Entrar';l.setAttribute('data-go',d.user?'conta':'entrar')}}});
 parent.postMessage({ready:1},'*');
 </script>"""
 for n in PAGES:
-    B.build(n,extra=lambda s:hdr(sexual(s))+MSG)
+    PAGE[0]=n
+    B.build(n,extra=lambda s:launch(sexual(s))+MSG)
     # link colour: herdar
     p=B.O+n+'.html'; h=open(p).read().replace('</style></head>','a{color:inherit}</style></head>',1); open(p,'w').write(h)
 print('ok')

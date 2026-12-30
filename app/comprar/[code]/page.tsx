@@ -10,6 +10,7 @@ async function pagar(fd: FormData) {
   if (!user) redirect(`/entrar?next=/comprar/${code}`);
   const { data: t } = await s.from("tests").select("*").eq("code", code).single();
   if (!t?.price_cents) redirect(`/comprar/${code}?e=preco`);
+  if (String(fd.get("postal")).trim().startsWith("9")) redirect(`/comprar/${code}?e=ilhas`);
   if (!process.env.STRIPE_SECRET_KEY) redirect(`/comprar/${code}?e=stripe`);
   const { data: order } = await s.from("orders").insert({
     user_id: user.id, test_code: code, amount_cents: t.price_cents, status: "pending",
@@ -29,7 +30,7 @@ async function pagar(fd: FormData) {
   redirect(session.url!);
 }
 
-const E: Record<string, string> = { preco: "Este teste ainda não tem preço definido.", stripe: "Os pagamentos ainda estão em preparação. Volta em breve.", cancelado: "O pagamento foi cancelado. Não cobrámos nada." };
+const E: Record<string, string> = { ilhas: "Infelizmente ainda não entregamos na Madeira nem nos Açores.", preco: "Este teste ainda não tem preço definido.", stripe: "Os pagamentos ainda estão em preparação. Volta em breve.", cancelado: "O pagamento foi cancelado. Não cobrámos nada." };
 
 export default async function Comprar({ params, searchParams }: { params: Promise<{ code: string }>; searchParams: Promise<Record<string, string>> }) {
   const { code } = await params; const q = await searchParams;
@@ -39,7 +40,7 @@ export default async function Comprar({ params, searchParams }: { params: Promis
   return (<div style={{ maxWidth: 480 }}>
     <h1>Comprar {t.name}</h1>
     {q.e && <div className="err">{E[q.e]}</div>}
-    <p className="sm">Entregas em Portugal continental. Podes pagar com cartão, MB WAY, Multibanco ou PayPal.</p>
+    <p className="sm">Podes pagar com cartão, MB WAY, Multibanco ou PayPal.</p>
     <form action={pagar}><input type="hidden" name="code" value={code} />
       <label htmlFor="name">Nome</label><input id="name" name="name" required />
       <label htmlFor="address">Morada</label><input id="address" name="address" required />

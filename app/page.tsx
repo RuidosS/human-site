@@ -13,6 +13,5 @@ export default async function Home() {
       <div className="card" key={t.code}><h3>{t.name}</h3><p>{t.tagline}</p>
         <Link className="btn" href={`/testes/${t.code}`}>Ver teste</Link></div>))}
     </div>
-    <p className="sm" style={{ marginTop: 24 }}>Entregas em Portugal continental. Madeira e Açores: em breve. Saúde sexual: em breve.</p>
   </>);
 }
