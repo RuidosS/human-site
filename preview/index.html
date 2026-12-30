@@ -42,13 +42,15 @@ main{padding-top:32px;padding-bottom:48px}footer{border-top:1px solid var(--line
 main{padding-left:56px;padding-right:56px}body{background:#fff}
 h1{letter-spacing:-.055em;font-weight:700}h2{letter-spacing:-.03em;font-weight:700}.card{border-radius:10px}.wrap{max-width:1280px}
 @media(max-width:700px){.hd{padding:0 16px}main{padding-left:0;padding-right:0}}
-@media(max-width:700px){.act-m{display:inline}.act-d{display:none}.res td:nth-child(5),.res th:nth-child(5){display:none}.res table{min-width:0}td,th{padding:8px 6px;font-size:14px}.demo b{display:none}.hd{padding:12px 16px;height:auto;gap:10px}.hd .nv{order:3;width:100%;gap:18px;overflow-x:auto;white-space:nowrap;flex-wrap:nowrap}
+@media(max-width:700px){.rc{display:block!important}.res{display:none!important}#bb.show{display:flex}.act-m{display:inline}.act-d{display:none}.res td:nth-child(5),.res th:nth-child(5){display:none}.res table{min-width:0}td,th{padding:8px 6px;font-size:14px}.demo b{display:none}.hd{padding:12px 16px;height:auto;gap:10px}.hd .nv{order:3;width:100%;gap:18px;overflow-x:auto;white-space:nowrap;flex-wrap:nowrap}
 .demo .hint{display:none}.demo{padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}.demo .in{gap:6px 10px}.demo select{max-width:190px}
 body{padding-bottom:70px}h1{font-size:clamp(28px,9vw,40px)}h2{font-size:1.25rem}.btn{min-height:44px}.ft{padding:28px 0}
 main{padding-top:20px;padding-bottom:20px}.wrap{padding-left:16px;padding-right:16px}.card{padding:16px}}
+.rc{display:none}.mk{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:#fff;margin-bottom:10px}.mkh{display:flex;justify-content:space-between;align-items:center;gap:8px}.mkv{font-size:34px;font-weight:700;letter-spacing:-.04em;margin:6px 0 10px}.mkv small{font-size:14px;font-weight:400;color:var(--muted);letter-spacing:0}.bar{margin-top:6px}
+#bb{display:none;position:fixed;left:0;right:0;bottom:var(--demoh,0px);background:#fff;border-top:1px solid var(--line);padding:10px 16px;justify-content:space-between;align-items:center;gap:12px;z-index:8}
 .tag{background:#fff3a3;padding:0 4px;border-radius:3px;font-size:.85em}
 </style>
-<iframe id="fr" title="human." style="width:100%;border:0;display:block;min-height:700px;background:#fff"></iframe><div id="app" hidden></div>
+<iframe id="fr" title="human." style="width:100%;border:0;display:block;min-height:700px;background:#fff"></iframe><div id="app" hidden></div><div id="bb"></div>
 <div class="demo"><div class="in"><b>DEMO · dados fictícios</b>
 <label class="row" style="align-items:center">Utilizador <select id="who"></select></label>
 <label class="row" style="align-items:center"><input type="checkbox" id="lab"> Laboratório fechado</label>
@@ -93,7 +95,8 @@ return `<h1>Admin</h1>${flash()}<div class="card"><b>Laboratório</b><p class="s
 <p><select data-st="${k.id}" style="width:auto">${ESTADOS.map(e=>`<option value="${e}" ${e===k.status?"selected":""}>${ESTADO[e]}</option>`).join("")}</select> ${k.owner&&k.status!=="ready"?`<button class="btn lime" data-pub="${k.id}">Publicar resultados de exemplo</button>`:""}</p></div>`).join("")}`},
 };
 function kit(k){const t=TESTS[k.test];
-const rows=k.status==="ready"?`<div class="tbl res"><table><tr><th>Marcador</th><th>Valor</th><th>Referência</th><th></th><th>Posição</th></tr>${k.res.map(([n,v,u,lo,hi])=>{const f=v<lo?"baixo":v>hi?"alto":"normal";const max=hi*1.4,pc=x=>Math.max(0,Math.min(100,x/max*100));return `<tr><td>${n}</td><td>${v} ${u}</td><td>${lo} a ${hi}</td><td class="${f}">${f}</td><td><div class="bar"><b style="left:${pc(lo)}%;width:${pc(hi)-pc(lo)}%"></b><i style="left:calc(${pc(v)}% - 2px)"></i></div></td></tr>`}).join("")}</table></div><p>${k.text}</p><div class="notice">Informação de saúde, não diagnóstico. Fala com o teu médico sobre estes valores. O relatório oficial vem assinado pelo laboratório.</div><button class="btn ghost" data-rep="1">Ver relatório assinado (PDF)</button>`:"";
+const cards=(k.res||[]).map(([n,v,u,lo,hi])=>{const f=v<lo?"baixo":v>hi?"alto":"normal";const max=hi*1.4,pc=x=>Math.max(0,Math.min(100,x/max*100));const msg=f==="normal"?"Dentro do intervalo de referência.":f==="baixo"?"Abaixo do intervalo de referência.":"Acima do intervalo de referência.";return `<div class="mk ${f}c"><div class="mkh"><b>${n}</b><span class="pill ${f==="normal"?"":"warn"}">${f==="normal"?"normal":f}</span></div><div class="mkv">${v} <small>${u}</small></div><div class="bar"><b style="left:${pc(lo)}%;width:${pc(hi)-pc(lo)}%"></b><i style="left:calc(${pc(v)}% - 2px)"></i></div><p class="sm" style="margin:8px 0 0">${msg} Referência: ${lo} a ${hi} ${u}.</p></div>`}).join("");
+const rows=k.status==="ready"?`<p style="font-size:1.05rem"><b>O que isto quer dizer:</b> ${k.text}</p><div class="tbl res"><table><tr><th>Marcador</th><th>Valor</th><th>Referência</th><th></th><th>Posição</th></tr>${k.res.map(([n,v,u,lo,hi])=>{const f=v<lo?"baixo":v>hi?"alto":"normal";const max=hi*1.4,pc=x=>Math.max(0,Math.min(100,x/max*100));return `<tr><td>${n}</td><td>${v} ${u}</td><td>${lo} a ${hi}</td><td class="${f}">${f}</td><td><div class="bar"><b style="left:${pc(lo)}%;width:${pc(hi)-pc(lo)}%"></b><i style="left:calc(${pc(v)}% - 2px)"></i></div></td></tr>`}).join("")}</table></div><div class="rc">${cards}</div><div class="notice">Informação de saúde, não diagnóstico. Fala com o teu médico sobre estes valores. O relatório oficial vem assinado pelo laboratório.</div><button class="btn ghost" data-rep="1">Ver relatório assinado (PDF)</button>`:"";
 const ex=k.status==="insufficient"?`<div class="err">A amostra não foi suficiente para o laboratório analisar. Podemos enviar um novo kit. Custo de reenvio: <span class="tag">7,50 a 10 € [a validar]</span>.</div><button class="btn" data-re="1">Pedir novo kit</button>`:"";
 const pr={sent:"Ainda não ativaste. Quando o kit chegar, ativa-o com o código do tubo.",activated:"Faz a colheita e envia a amostra no envelope incluído.",at_lab:"O laboratório recebeu a tua amostra.",analysing:"Resultados normalmente em 2 a 3 dias úteis."}[k.status]||"";
 return `<div class="card" style="margin-bottom:16px"><h3>${t.name} <span class="pill ${k.status==="insufficient"?"warn":""}">${ESTADO[k.status]}</span></h3><p class="sm">Código ${k.code}</p>${pr?`<p>${pr}</p>`:""}${ex}${rows}</div>`}
@@ -138,5 +141,10 @@ $("#retry")&&($("#retry").onclick=()=>{S.buy=null;render()})}}
 function sync(){$("#who").value=S.user;$("#lab").checked=S.lab}
 $("#who").innerHTML=Object.entries(USERS).map(([k,u])=>`<option value="${k}">${u.label}</option>`).join("");
 $("#who").onchange=e=>{S.user=e.target.value;S.sent=null;S.buy=null;render()};$("#lab").onchange=e=>{S.lab=e.target.checked;render()};
+
+const BUY={Teste:["hormonal","Hormonal"],TesteEnergia:["energia","Energia"],TesteCoracao:["coracao","Coração"]};
+function bb(){const h=(location.hash||"#Main").slice(1),b=BUY[h],el=$("#bb");if(!b){el.className="";return}el.innerHTML=`<span><b>${b[1]}</b><br><span class="sm">[€] · IVA incluído</span></span><a class="btn lime" href="#comprar-${b[0]}">Encomendar</a>`;el.className=scrollY>420?"show":""}
+addEventListener("scroll",bb,{passive:true});addEventListener("hashchange",()=>setTimeout(bb,60));
+function demoH(){const d=document.querySelector(".demo");if(d)document.documentElement.style.setProperty("--demoh",d.offsetHeight+"px")}addEventListener("resize",demoH);setTimeout(demoH,50);
 addEventListener("hashchange",()=>{if(!location.hash.startsWith("#comprar-"))S.buy=null;render()});render();
 </script></body></html>

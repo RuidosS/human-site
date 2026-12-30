@@ -35,6 +35,12 @@ def launch(html):
     if PAGE[0] in ('Quiz','Relatorio'):
         html=fakehdr(html)
     soup=BeautifulSoup(html,'html.parser')
+    for d in soup.find_all(style=re.compile('#8a7a1f')): d.decompose()
+    for h in soup.find_all(['h2','h1'],string=re.compile(r'primeira vaga')):
+        el=h
+        while el.parent is not None and el.parent.name not in ('body','[document]') and len([c for c in el.parent.find_all(recursive=False)])<4: el=el.parent
+        el.decompose()
+    for d in soup.find_all(id='lista'): d.decompose()
     # 1. bandas de lista de espera
     for h in soup.find_all(['h2','h1'],string=re.compile(r'Sê dos primeiros')):
         el=h
@@ -79,6 +85,10 @@ def launch(html):
             l=soup.new_tag('a',id='hdrlogin',href='#'); l['data-go']='entrar'; l['style']='font-weight:700;font-size:14px;margin-right:18px;text-decoration:none'; l.string='Entrar'
             w=soup.new_tag('div',style='display:flex;align-items:center'); a.insert_before(w); w.append(l); w.append(a.extract())
     addact(soup)
+    w=soup.find(id='hdrlogin')
+    if w and not soup.find(class_='burger'):
+        bt=soup.new_tag('button',type='button'); bt['class']=['burger']; bt['aria-label']='Menu'; bt['aria-expanded']='false'; bt.string='☰'
+        w.parent.append(bt)
     return str(soup)
 PAGE=['']
 def addact(soup):
