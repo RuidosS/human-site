@@ -21,7 +21,7 @@ body{margin:0;font-family:'DM Sans',system-ui,sans-serif;color:#1b1d1a;backgroun
 <style>
 .tag,.note,.fb{display:none!important}
 .blk{border-bottom:0!important}
-a{cursor:pointer}a.btn{text-decoration:none!important}.act-m{display:none}.burger{display:none}
+a{cursor:pointer}.faqq{cursor:pointer}.faqq p{display:none}.faqq.on p{display:block}.faqq:hover{background:rgba(216,232,133,.18)}a.btn{text-decoration:none!important}.act-m{display:none}.burger{display:none}
 @media(max-width:760px){
 html,body{overflow-x:hidden}svg[style*="absolute"]{display:none!important}
 [style*="72px"]{padding-left:20px!important;padding-right:20px!important}
@@ -36,7 +36,7 @@ html,body{overflow-x:hidden}svg[style*="absolute"]{display:none!important}
 .hdr.open{flex-wrap:wrap!important}
 .hdr.open>div:nth-child(2){display:flex!important;flex-wrap:wrap!important;width:100%;order:3;gap:6px 22px!important;padding:8px 0 4px;white-space:normal!important}
 .hdr>div:nth-child(3){margin-left:auto}
-.faqq{cursor:pointer}.faqq p,.faqq .faqx{display:none}.faqq.on p{display:block}
+
 .m-hide{display:none!important}
 .act-m{display:inline!important}.act-d{display:none!important}.hdr{height:auto!important;min-height:0!important;padding-top:12px!important;padding-bottom:12px!important;gap:10px!important}
 .hdr>div:nth-child(2){order:3;width:100%;gap:18px!important;overflow-x:auto;white-space:nowrap;padding-bottom:4px}
@@ -62,7 +62,7 @@ a{color:inherit}</style></head><body>
 <div class="g3"><div class="card"><b style="font-size:18px">Clareza</b><p class="sm" style="margin-top:8px">Preço à vista, prazo à vista, linguagem simples. Se não conseguimos explicar, não publicamos.</p></div><div class="card"><b style="font-size:18px">Rigor clínico</b><p class="sm" style="margin-top:8px">Análises feitas num laboratório parceiro [CONFIRMAR Labocentro], com tecnologia de dispositivo médico certificado [CONFIRMAR Biosurfit].</p></div><div class="card"><b style="font-size:18px">Privacidade</b><p class="sm" style="margin-top:8px">São dados de saúde. Só tu os vês. Nunca os vendemos nem os partilhamos para publicidade.</p></div></div></div>
 <div class="blk"><div class="tag">04 · Com quem trabalhamos (sem pessoas, por agora)</div>
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:840px;margin:0 auto">
-<div class="card"><div class="ph" style="height:100px;border-radius:10px">Logótipo Labocentro</div><b style="display:block;margin-top:14px;font-size:18px">Labocentro, laboratório</b><div class="sm" style="margin-top:6px">Analisa as amostras. Registo ERS n.º [a confirmar] · diretor técnico [a confirmar]. [CONFIRMAR parceria antes de publicar.]</div></div><div class="card"><div class="ph" style="height:100px;border-radius:10px">Logótipo Biosurfit</div><b style="display:block;margin-top:14px;font-size:18px">Biosurfit, dispositivo médico</b><div class="sm" style="margin-top:6px">Fornece a tecnologia de análise. [CONFIRMAR parceria antes de publicar.]</div></div></div></div>
+<div class="card"><div class="ph" style="height:100px;border-radius:10px">Logótipo Labocentro</div><b style="display:block;margin-top:14px;font-size:18px">Labocentro, laboratório</b><div class="sm" style="margin-top:6px">Analisa as amostras.  [CONFIRMAR parceria antes de publicar.]</div></div><div class="card"><div class="ph" style="height:100px;border-radius:10px">Logótipo Biosurfit</div><b style="display:block;margin-top:14px;font-size:18px">Biosurfit, dispositivo médico</b><div class="sm" style="margin-top:6px">Fornece a tecnologia de análise. [CONFIRMAR parceria antes de publicar.]</div></div></div></div>
 <div class="blk" style="background:#f1ece1"><div class="tag">05 · O que não fazemos</div>
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 40px;font-size:16px;line-height:1.7"><div>✗ Não damos diagnósticos</div><div>✗ Não receitamos medicamentos</div><div>✗ Não vendemos suplementos</div><div>✗ Não vendemos os teus dados</div></div>
 <p class="sm" style="margin-top:14px;max-width:640px">Isto protege-te e dá-te confiança. Está alinhado com o que podemos prometer (validar com jurista).</p></div>
@@ -75,5 +75,5 @@ parent.postMessage({ready:1},'*');
 </script><script>
 addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var g=a.getAttribute('data-go');var h=a.getAttribute('href')||'';if(g){e.preventDefault();parent.postMessage({go:g},'*')}else if(h.charAt(0)!=='#'){e.preventDefault()}});
 function rep(){parent.postMessage({h:document.documentElement.scrollHeight},'*')}
-new ResizeObserver(rep).observe(document.body);addEventListener('load',rep);document.addEventListener('DOMContentLoaded',function(){var h=document.querySelector('.hdr'),bt=document.querySelector('.burger');if(h&&bt)bt.addEventListener('click',function(){var o=h.classList.toggle('open');bt.setAttribute('aria-expanded',o);bt.textContent=o?'✕':'☰';setTimeout(rep,50)});if(innerWidth<761){document.querySelectorAll('[style*="border-top:1px solid #1b1d1a"]').forEach(function(d){var p=d.querySelector(':scope>p');if(!p)return;d.classList.add('faqq');d.addEventListener('click',function(){d.classList.toggle('on');d.firstChild.nodeValue=d.firstChild.nodeValue.replace(/[−+]\s*$/,d.classList.contains('on')?'− ':'+ ');rep()});if(d.firstChild&&d.firstChild.nodeValue)d.firstChild.nodeValue=d.firstChild.nodeValue.replace(/[−+]\s*$/,'+ ')}); var m=document.querySelectorAll('.blk');m.forEach(function(x){if(/Do clique à rotina/.test(x.textContent)&&x.textContent.length<4000)x.classList.add('m-hide')})}});
+new ResizeObserver(rep).observe(document.body);addEventListener('load',rep);document.addEventListener('DOMContentLoaded',function(){var h=document.querySelector('.hdr'),bt=document.querySelector('.burger');if(h&&bt)bt.addEventListener('click',function(){var o=h.classList.toggle('open');bt.setAttribute('aria-expanded',o);bt.textContent=o?'✕':'☰';setTimeout(rep,50)});{document.querySelectorAll('[style*="border-top:1px solid #1b1d1a"]').forEach(function(d){var p=d.querySelector(':scope>p');if(!p)return;d.classList.add('faqq');d.addEventListener('click',function(){d.classList.toggle('on');d.firstChild.nodeValue=d.firstChild.nodeValue.replace(/[−+]\s*$/,d.classList.contains('on')?'− ':'+ ');rep()});if(d.firstChild&&d.firstChild.nodeValue)d.firstChild.nodeValue=d.firstChild.nodeValue.replace(/[−+]\s*$/,'+ ')});if(innerWidth<761){var m=document.querySelectorAll('.blk');m.forEach(function(x){if(/Do clique à rotina/.test(x.textContent)&&x.textContent.length<4000)x.classList.add('m-hide')})}}});
 </script></body></html>

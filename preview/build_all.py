@@ -91,6 +91,55 @@ def launch(html):
         w.parent.append(bt)
     return str(soup)
 PAGE=['']
+
+def blk_with(soup,pat):
+    for b in soup.select('.blk'):
+        h=b.find(['h1','h2'])
+        if h and re.search(pat,h.get_text(' ',strip=True)): return b
+def home(html):
+    soup=BeautifulSoup(html,'html.parser')
+    # secções repetidas noutras páginas
+    for pat in (r'Ok\. E agora',r'Somos a'):
+        b=blk_with(soup,pat)
+        if b: b.decompose()
+    for c in soup.select('.card'):
+        if 'A caminho' in c.get_text(): c.decompose()
+    # confiança: sem ERS nem diretor técnico, texto curto
+    b=blk_with(soup,r'Rigor|rigor')
+    if b:
+        for c in b.select('.card'):
+            t=c.get_text()
+            p=c.find('p')
+            if 'Labocentro' in t and p: p.string='Laboratório parceiro. Analisa a tua amostra e assina o relatório.'
+            if 'LAB in the BOX' in t and p: p.string='Dispositivo de colheita de referência. [confirmar parceria]'
+            if 'assinados' in t and p: p.string='O relatório oficial vem assinado pelo laboratório.'
+            if 'dados' in t and p: p.string='RGPD. Nunca vendidos, apagáveis a pedido.'
+    # manifesto: destaque legível
+    for sp in soup.find_all('span',style=re.compile('color:#1b1d1a;padding:0 .08em')):
+        sp['style']=sp['style'].replace('color:#1b1d1a','color:#fff')
+    for h in soup.find_all('h2',style=re.compile('font-size:112px')):
+        h['style']=h['style'].replace('font-size:112px','font-size:88px')
+    # comparação: sem mini-gráficos nem linha final
+    b=blk_with(soup,r'ninguém')
+    if b:
+        for bb in b.find_all('b'):
+            if bb.get_text().startswith(('Vês onde','Vês a tua')):
+                for ch in list(bb.parent.find_all(['div','svg'],recursive=False)): ch.decompose()
+    # FAQ: 6 perguntas, respostas curtas
+    b=blk_with(soup,r'Boas perguntas')
+    if b:
+        keep=('Como funciona','Preciso de receita','Que teste','Quando e como','Isto substitui','O que fazem')
+        for it in b.find_all('div',style=re.compile('border-top:1px solid #1b1d1a')):
+            q=it.get_text(' ',strip=True)
+            if not q.startswith(keep): it.decompose(); continue
+            it['class']=['faqq']
+            p=it.find('p')
+            if q.startswith('Como funciona') and p: p.string='Escolhes o teste pelo que sentes e vês o preço antes de pagar. Recebes o kit, recolhes uma gota do dedo em casa e devolves com etiqueta pré-paga. Em [X] dias tens o relatório em português simples, na tua conta.'
+        n=b.find('div',class_='note')
+        if n: n.decompose()
+    st='<style>@media(min-width:761px){h1.h{letter-spacing:-.07em!important;line-height:.95!important}.blk{padding-top:72px!important;padding-bottom:72px!important}}</style>'
+    return st+str(soup)
+
 def addact(soup):
     lg=soup.find(id='hdrlogin')
     if lg and not soup.find(class_='act-d'):
@@ -122,7 +171,7 @@ parent.postMessage({ready:1},'*');
 </script>"""
 for n in PAGES:
     PAGE[0]=n
-    B.build(n,extra=lambda s:launch(sexual(s))+MSG)
+    B.build(n,extra=(lambda s:home(launch(sexual(s)))+MSG) if n=='Main' else (lambda s:launch(sexual(s)).replace('Registo ERS n.º [a confirmar] · diretor técnico [a confirmar].','').replace('[licença ERS do laboratório, se confirmada]','[a confirmar com o laboratório]')+MSG))
     # link colour: herdar
     p=B.O+n+'.html'; h=open(p).read().replace('</style></head>','a{color:inherit}</style></head>',1); open(p,'w').write(h)
 print('ok')

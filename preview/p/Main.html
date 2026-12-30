@@ -27,7 +27,7 @@ body{margin:0;font-family:'DM Sans',system-ui,sans-serif;color:#1b1d1a;backgroun
 <style>
 .tag,.note,.fb{display:none!important}
 .blk{border-bottom:0!important}
-a{cursor:pointer}a.btn{text-decoration:none!important}.act-m{display:none}.burger{display:none}
+a{cursor:pointer}.faqq{cursor:pointer}.faqq p{display:none}.faqq.on p{display:block}.faqq:hover{background:rgba(216,232,133,.18)}a.btn{text-decoration:none!important}.act-m{display:none}.burger{display:none}
 @media(max-width:760px){
 html,body{overflow-x:hidden}svg[style*="absolute"]{display:none!important}
 [style*="72px"]{padding-left:20px!important;padding-right:20px!important}
@@ -42,7 +42,7 @@ html,body{overflow-x:hidden}svg[style*="absolute"]{display:none!important}
 .hdr.open{flex-wrap:wrap!important}
 .hdr.open>div:nth-child(2){display:flex!important;flex-wrap:wrap!important;width:100%;order:3;gap:6px 22px!important;padding:8px 0 4px;white-space:normal!important}
 .hdr>div:nth-child(3){margin-left:auto}
-.faqq{cursor:pointer}.faqq p,.faqq .faqx{display:none}.faqq.on p{display:block}
+
 .m-hide{display:none!important}
 .act-m{display:inline!important}.act-d{display:none!important}.hdr{height:auto!important;min-height:0!important;padding-top:12px!important;padding-bottom:12px!important;gap:10px!important}
 .hdr>div:nth-child(2){order:3;width:100%;gap:18px!important;overflow-x:auto;white-space:nowrap;padding-bottom:4px}
@@ -55,7 +55,7 @@ table,.tbl{display:block;overflow-x:auto}
 .cmp>div{padding:10px 12px}
 .ph{min-height:140px}
 }
-a{color:inherit}</style></head><body>
+a{color:inherit}</style></head><body><style>@media(min-width:761px){h1.h{letter-spacing:-.07em!important;line-height:.95!important}.blk{padding-top:72px!important;padding-bottom:72px!important}}</style>
 <div style="width:100%;max-width:1280px;margin:0 auto;background:#fff">
 <div class="hdr" style="display:flex;justify-content:space-between;align-items:center;padding:0 72px;height:72px;border-bottom:1px solid #cfcbc0;gap:24px;flex-wrap:wrap">
 <a data-go="Main" href="#" style="font-size:30px;font-weight:700;letter-spacing:-.09em;color:#1b1d1a;text-decoration:none">human<span style="color:#b84532">.</span></a>
@@ -86,22 +86,10 @@ a{color:inherit}</style></head><body>
 <div class="card" style="min-height:300px;display:flex;flex-direction:column;gap:8px"><span class="sm"><b>ENERGIA</b> · 02</span><div style="margin-top:auto"></div><div class="h" style="font-size:30px;min-height:60px">Cansado, sem energia?</div><span class="sm">Energia e vitalidade</span><span class="sm"><b class="num" style="font-size:34px;color:#1b1d1a">7</b> marcadores · [X] dias</span><div style="display:flex;justify-content:space-between;border-top:1px solid #cfcbc0;padding-top:10px"><b>[€]</b><a class="lnk" data-go="TesteEnergia" href="#">Ver teste</a></div></div>
 <div class="card" style="min-height:300px;display:flex;flex-direction:column;gap:8px"><span class="sm"><b>CORAÇÃO E METABOLISMO</b> · 03</span><div style="margin-top:auto"></div><div class="h" style="font-size:30px;min-height:60px">Cuidar do coração?</div><span class="sm">Coração e metabolismo</span><span class="sm"><b class="num" style="font-size:34px;color:#1b1d1a">5</b> marcadores · [X] dias</span><div style="display:flex;justify-content:space-between;border-top:1px solid #cfcbc0;padding-top:10px"><b>[€]</b><a class="lnk" data-go="TesteCoracao" href="#">Ver teste</a></div></div>
 </div>
-<div class="card" style="margin-top:16px;border-style:dashed;display:flex;justify-content:space-between;align-items:center"><span class="h" style="font-size:26px">04+ A caminho: saúde sexual, hormonal feminino, tiroide…</span><a class="lnk" data-go="Testes" href="#lista">Avisa-me</a></div>
+
 <div class="note">Cartões por problema, não por nome clínico. Cada teste usa um painel que o laboratório já faz. Hormonal em destaque (cartão lime).</div>
 </div>
-<div class="blk" style="background:#ebe6da">
-<div class="tag">03 · Relatório (ok, e agora?)</div>
-<div class="g2">
-<div>
-<h2 class="h" style="font-size:64px">Ok. <span class="mk">E agora?</span></h2>
-<p class="p" style="margin:20px 0">Números sem contexto não dizem quase nada. A human. ajuda-te a perceber o que os resultados significam e qual é o passo seguinte para ti.</p>
-<div style="display:flex;gap:8px;margin-bottom:22px"><span style="background:#1b1d1a;color:#fff;border-radius:30px;padding:8px 16px;font-size:13px;font-weight:700">Compreender</span><span style="border:1.5px solid #1b1d1a;border-radius:30px;padding:8px 16px;font-size:13px;font-weight:700">Acompanhar</span><span style="border:1.5px solid #1b1d1a;border-radius:30px;padding:8px 16px;font-size:13px;font-weight:700">Próximos passos</span></div>
-<a class="btn" data-go="Relatorio" href="#">Explorar relatório de exemplo</a>
-</div>
-<div class="card" style="min-height:360px"><div class="sm" style="border-bottom:1px solid #cfcbc0;padding-bottom:12px;margin-bottom:16px"><b>human.</b> · EXEMPLO FICTÍCIO</div><div class="h" style="font-size:22px">Testosterona total</div><p class="sm" style="margin:6px 0 0"><b>O que é:</b> a principal hormona sexual masculina, presente em todos os sexos. Influencia energia, humor, libido e massa muscular.</p><div class="num" style="font-size:80px;line-height:.9;margin:12px 0">15,6 <span style="font-size:16px;font-family:'DM Sans';font-weight:400">nmol/L</span></div><div style="position:relative;padding-top:22px"><div style="position:absolute;top:0;left:52%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center"><span style="background:#1b1d1a;color:#fff;font-size:11px;font-weight:700;padding:2px 7px;border-radius:4px;white-space:nowrap">15,6</span><svg aria-hidden="true" height="7" viewbox="0 0 12 7" width="12"><path d="M0 0h12L6 7z" fill="#1b1d1a"></path></svg></div><div style="height:12px;border-radius:12px;background:linear-gradient(90deg,#d9c8b6 0 25%,#9cc27a 25% 77%,#dc9b8e 77%)"></div></div><p class="sm" style="margin-top:14px">Dentro do intervalo de exemplo. Um resultado isolado não explica como te sentes.</p></div>
-</div>
-<div class="note">Componente interativo no site real (3 separadores). Fundo areia para separar do bloco de testes.</div>
-</div>
+
 <div class="blk">
 <div class="tag">04 · Ciclo completo</div>
 <h2 class="h" style="font-size:60px;margin-bottom:36px">Do clique <span class="mk">à rotina.</span></h2>
@@ -133,40 +121,25 @@ a{color:inherit}</style></head><body>
 <div><b>Pedir</b></div><div>Receita e contacto telefónico</div><div style="background:#eef3cf">Privado e sem receita. Encomendas online, sem telefonemas [validar enquadramento legal]</div>
 <div><b>Preço</b></div><div>Confuso. Seguros, comparticipações e extras: só sabes o valor final depois, e ficas sempre na dúvida</div><div style="background:#eef3cf">Pagas exatamente o que recebes. Preço final à vista, sem extras, com total transparência</div>
 <div><b>Colheita</b></div><div>Deslocação ou enfermeiro</div><div style="background:#eef3cf">Em casa, ao teu ritmo. Sem filas, sem marcações [por teste]</div>
-<div><b>Resultado</b></div><div>Um PDF à moda antiga, escrito para médicos. Siglas, valores soltos e quase impossível de ler sem ajuda.</div><div style="background:#eef3cf"><b>Vês onde estás, e o que isso diz.</b> Cada valor num intervalo, em português simples, com o que perguntar ao médico.<div style="position:relative;padding-top:22px;margin-top:10px"><div style="position:absolute;top:0;left:52%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center"><span style="background:#1b1d1a;color:#fff;font-size:11px;font-weight:700;padding:2px 7px;border-radius:4px;white-space:nowrap">15,6</span><svg aria-hidden="true" height="7" viewbox="0 0 12 7" width="12"><path d="M0 0h12L6 7z" fill="#1b1d1a"></path></svg></div><div style="height:12px;border-radius:12px;background:linear-gradient(90deg,#d9c8b6 0 25%,#9cc27a 25% 77%,#dc9b8e 77%)"></div></div></div>
-<div><b>Histórico</b></div><div>Perdido entre emails, pastas e dossiês. Quando precisas de um resultado antigo, não o encontras</div><div style="background:#eef3cf"><b>Vês a tua evolução num só sítio.</b> Cada teste vira um ponto, e a linha mostra se estás a subir, a descer ou estável.<svg aria-label="Gráfico de exemplo: valor de um marcador (eixo vertical, de baixo a alto) ao longo de 5 testes (eixo horizontal). O valor sobe e fica dentro do intervalo de referência." role="img" style="width:100%;max-width:300px;height:auto;display:block;margin:10px auto 0" viewbox="0 0 260 130"><rect fill="#cfe0a8" height="32" width="218" x="34" y="30"></rect><path d="M34 8V96H252" fill="none" stroke="#1b1d1a" stroke-width="1.5"></path><text fill="#3f423a" font-size="9" text-anchor="end" x="30" y="14">Alto</text><text fill="#3f423a" font-size="9" text-anchor="end" x="30" y="95">Baixo</text><path d="M46 84 L96 66 L146 70 L196 46 L244 36" fill="none" stroke="#1b1d1a" stroke-width="2.5"></path><circle cx="46" cy="84" fill="#1b1d1a" r="3.5"></circle><circle cx="96" cy="66" fill="#1b1d1a" r="3.5"></circle><circle cx="146" cy="70" fill="#1b1d1a" r="3.5"></circle><circle cx="196" cy="46" fill="#1b1d1a" r="3.5"></circle><circle cx="244" cy="36" fill="#d8e885" r="5" stroke="#1b1d1a" stroke-width="2"></circle><g fill="#3f423a" font-size="9" text-anchor="middle"><text x="46" y="108">T1</text><text x="96" y="108">T2</text><text x="146" y="108">T3</text><text x="196" y="108">T4</text><text x="244" y="108">T5</text><text x="143" y="124">Testes ao longo do tempo</text></g></svg><div class="sm" style="margin-top:6px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap;align-items:center"><span style="display:inline-flex;align-items:center;gap:5px"><span style="width:14px;height:8px;background:#cfe0a8;display:inline-block"></span>Intervalo de referência</span><span style="display:inline-flex;align-items:center;gap:5px"><span style="width:9px;height:9px;border-radius:50%;background:#d8e885;border:2px solid #1b1d1a;display:inline-block"></span>Último resultado</span></div><div class="sm" style="margin-top:4px;text-align:center">Exemplo fictício</div></div>
+<div><b>Resultado</b></div><div>Um PDF à moda antiga, escrito para médicos. Siglas, valores soltos e quase impossível de ler sem ajuda.</div><div style="background:#eef3cf"><b>Vês onde estás, e o que isso diz.</b> Cada valor num intervalo, em português simples, com o que perguntar ao médico.</div>
+<div><b>Histórico</b></div><div>Perdido entre emails, pastas e dossiês. Quando precisas de um resultado antigo, não o encontras</div><div style="background:#eef3cf"><b>Vês a tua evolução num só sítio.</b> Cada teste vira um ponto, e a linha mostra se estás a subir, a descer ou estável.</div>
 <div><b>Depois</b></div><div>Levas o papel ao médico</div><div style="background:#eef3cf">Sabes o que perguntar</div>
 </div>
 <div class="note">Só afirmar o que for validado (receita/enquadramento legal, método de colheita por teste).</div>
 </div>
 <div class="blk" style="background:#1b1d1a;color:#f4f1ea">
 <div class="tag">07 · Manifesto</div>
-<div style="display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap"><h2 class="h" style="font-size:112px;max-width:760px;color:#fff">Tu és <span style="box-shadow:inset 0 -.3em 0 #d8e885;color:#1b1d1a;padding:0 .08em">humano.</span> Não és uma máquina.</h2><p style="max-width:380px;color:#fff;font-size:24px;font-weight:500;line-height:1.4;letter-spacing:-.01em;margin:0"><b style="color:#d8e885">Não vais medir tudo.</b> Vais perceber a tua saúde, para poderes continuar a viver.</p></div>
+<div style="display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap"><h2 class="h" style="font-size:88px;max-width:760px;color:#fff">Tu és <span style="box-shadow:inset 0 -.3em 0 #d8e885;color:#fff;padding:0 .08em">humano.</span> Não és uma máquina.</h2><p style="max-width:380px;color:#fff;font-size:24px;font-weight:500;line-height:1.4;letter-spacing:-.01em;margin:0"><b style="color:#d8e885">Não vais medir tudo.</b> Vais perceber a tua saúde, para poderes continuar a viver.</p></div>
 </div>
-<div class="blk" id="quem-somos" style="background:#ebe6da">
-<div class="tag">08 · Quem somos</div>
-<div class="g2" style="align-items:start">
-<div>
-<h2 class="h" style="font-size:60px">Somos a <span class="mk">human.</span></h2>
-<p class="p" style="margin:20px 0 24px;max-width:460px">Acreditamos que os teus resultados são teus. Por isso criámos uma forma simples de fazer análises, perceber o que dizem e saber o que fazer a seguir.</p>
-<a class="lnk" data-go="QuemSomos" href="#">Conhecer a equipa</a>
-</div>
-<div style="display:grid;gap:16px">
-<div class="card"><b>Porque existimos</b><p class="sm" style="margin-top:8px">Hoje, uma análise de sangue devolve um papel cheio de siglas. Queremos que qualquer pessoa leia os seus números sem precisar de tradutor.</p></div>
-<div class="card"><b>O que defendemos</b><p class="sm" style="margin-top:8px">Preço claro, linguagem simples e dados teus. Educação e contexto, nunca diagnóstico: isso continua a ser com o teu médico.</p></div>
-<div class="card"><b>Quem está por trás</b><p class="sm" style="margin-top:8px">[Fundadores e equipa: nomes, fotos e funções reais] · [Firma e sede]</p></div>
-</div>
-</div>
-<div class="note">Texto provisório para rever. Só publicar nomes e factos confirmados. Liga à página "Quem somos" do menu.</div>
-</div>
+
 <div class="blk">
 <div class="tag">09 · Confiança</div>
 <h2 class="h" style="font-size:56px;margin-bottom:28px">Feito com <span class="mk">rigor.</span></h2>
 <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px">
-<div class="card"><b>Laboratório: Labocentro</b><p class="sm" style="margin-top:8px">Principal laboratório do Grupo Clara Saúde, fundado por um médico patologista clínico. Referência nacional desde 2010. Registo ERS n.º [a confirmar] · diretor técnico [nome a confirmar com o laboratório].</p></div>
-<div class="card"><b>Dispositivo: LAB in the BOX</b><p class="sm" style="margin-top:8px">Marca da Biosurfit, empresa de dispositivos médicos de referência, responsável por inovar na análise de sangue. [CONFIRMAR parceria]</p></div>
-<div class="card"><b>Resultados assinados</b><p class="sm" style="margin-top:8px">O relatório oficial vem assinado pelo laboratório. O nosso texto é informativo e não substitui o teu médico.</p></div>
-<div class="card"><b>Os teus dados</b><p class="sm" style="margin-top:8px">Dados de saúde são sensíveis. RGPD, nunca vendidos, apagáveis a pedido.</p></div>
+<div class="card"><b>Laboratório: Labocentro</b><p class="sm" style="margin-top:8px">Laboratório parceiro. Analisa a tua amostra e assina o relatório.</p></div>
+<div class="card"><b>Dispositivo: LAB in the BOX</b><p class="sm" style="margin-top:8px">Dispositivo de colheita de referência. [confirmar parceria]</p></div>
+<div class="card"><b>Resultados assinados</b><p class="sm" style="margin-top:8px">O relatório oficial vem assinado pelo laboratório.</p></div>
+<div class="card"><b>Os teus dados</b><p class="sm" style="margin-top:8px">RGPD. Nunca vendidos, apagáveis a pedido.</p></div>
 </div>
 <div class="note">Sem avaliações inventadas. Testemunhos só de clientes reais.</div>
 </div>
@@ -175,20 +148,19 @@ a{color:inherit}</style></head><body>
 <div style="display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px">
 <h2 class="h" style="font-size:56px">Boas perguntas.</h2>
 <div style="font-size:19px;font-weight:700;letter-spacing:-.02em">
-<div style="border-top:1px solid #1b1d1a;padding:18px 0">Como funciona? −<p style="font-size:15px;font-weight:400;letter-spacing:0;line-height:1.55;color:#3f423a;margin:10px 40px 0 0">É uma análise de sangue a sério, feita num laboratório, mas sem sair de casa. Escolhes o teste pelo que sentes e vês o preço final antes de pagar. Recebes o kit com vídeo e instruções passo a passo, recolhes uma pequena amostra do dedo em cerca de 10 minutos e devolves com a etiqueta pré-paga. O laboratório analisa e, em [X] dias, recebes um relatório em português simples: cada valor num intervalo, o que significa e o que perguntar ao teu médico. Podes acompanhar cada passo na tua conta e guardar o histórico no mesmo sítio. Não é um diagnóstico: é informação clara, para decidires com quem sabe.</p></div>
-<div style="border-top:1px solid #1b1d1a;padding:18px 0">Preciso de receita? −<p style="font-size:15px;font-weight:400;letter-spacing:0;line-height:1.55;color:#3f423a;margin:10px 40px 0 0">[Validar com jurista de saúde antes de responder.] Se a resposta for "não", dizemos o que o teste faz e não faz, e quando deves falar com um médico.</p></div>
-<div style="border-top:1px solid #1b1d1a;padding:18px 0">Que teste devo escolher? −<p style="font-size:15px;font-weight:400;letter-spacing:0;line-height:1.55;color:#3f423a;margin:10px 40px 0 0">Começa pelo que sentes. Cada teste diz o que mede e para quem não serve. Há um questionário de 5 perguntas que te sugere por onde começar.</p></div>
-<div style="border-top:1px solid #1b1d1a;padding:18px 0">Quando e como devo recolher? −<p style="font-size:15px;font-weight:400;letter-spacing:0;line-height:1.55;color:#3f423a;margin:10px 40px 0 0">[Dia, hora e jejum por validar com o laboratório.] Dizemos tudo antes de pagares, não depois do kit chegar.</p></div>
-<div style="border-top:1px solid #1b1d1a;padding:18px 0">E se não conseguir encher o tubo? −<p style="font-size:15px;font-weight:400;letter-spacing:0;line-height:1.55;color:#3f423a;margin:10px 40px 0 0">Tentas outro dedo. Se continuar a falhar, falas connosco e podes pedir um novo kit por [7,5 a 10 €] [a validar].</p></div>
-<div style="border-top:1px solid #1b1d1a;padding:18px 0">Os resultados são iguais aos do meu laboratório? −<p style="font-size:15px;font-weight:400;letter-spacing:0;line-height:1.55;color:#3f423a;margin:10px 40px 0 0">Podem variar um pouco. Em casa a amostra vem do dedo e nos laboratórios costuma vir da veia. Explicamos no relatório o que isso muda.</p></div>
-<div style="border-top:1px solid #1b1d1a;padding:18px 0">Quem analisa a minha amostra? −<p style="font-size:15px;font-weight:400;letter-spacing:0;line-height:1.55;color:#3f423a;margin:10px 40px 0 0">[Nome do laboratório e licença ERS, só quando confirmados.]</p></div>
-<div style="border-top:1px solid #1b1d1a;padding:18px 0">Isto substitui o meu médico? −<p style="font-size:15px;font-weight:400;letter-spacing:0;line-height:1.55;color:#3f423a;margin:10px 40px 0 0">Não. O relatório explica os teus números e ajuda-te a preparar a conversa com um profissional.</p></div>
-<div style="border-top:1px solid #1b1d1a;padding:18px 0">O que fazem aos meus dados? −<p style="font-size:15px;font-weight:400;letter-spacing:0;line-height:1.55;color:#3f423a;margin:10px 40px 0 0">São dados de saúde, categoria especial no RGPD. Não os vendemos e podes pedir a eliminação a qualquer momento.</p></div>
-<div style="border-top:1px solid #1b1d1a;border-bottom:1px solid #1b1d1a;padding:18px 0">Quando posso comprar? −<p style="font-size:15px;font-weight:400;letter-spacing:0;line-height:1.55;color:#3f423a;margin:10px 40px 0 0">Ainda não. Estamos a fechar laboratório e preços. Entra na lista e avisamos-te.</p></div>
-<div class="note" style="margin:24px 0 0">Fonte: FAQ da Lab in the Box (13 perguntas). Cortadas: "O que são os testes", "Que testes existem" (já está na grelha), "Locker CTT" (ajuda pós-compra). Etiquetas amarelas = só para trabalho, saem no site. LITB já oferece dedo, sem receita, resultados em 24 a 48 h e laboratório ERS: "sem receita" não é diferenciador. O nosso fica em preço à vista, contexto no relatório e histórico.</div>
+<div class="faqq" style="border-top:1px solid #1b1d1a;padding:18px 0">Como funciona? −<p style="font-size:15px;font-weight:400;letter-spacing:0;line-height:1.55;color:#3f423a;margin:10px 40px 0 0">Escolhes o teste pelo que sentes e vês o preço antes de pagar. Recebes o kit, recolhes uma gota do dedo em casa e devolves com etiqueta pré-paga. Em [X] dias tens o relatório em português simples, na tua conta.</p></div>
+<div class="faqq" style="border-top:1px solid #1b1d1a;padding:18px 0">Preciso de receita? −<p style="font-size:15px;font-weight:400;letter-spacing:0;line-height:1.55;color:#3f423a;margin:10px 40px 0 0">[Validar com jurista de saúde antes de responder.] Se a resposta for "não", dizemos o que o teste faz e não faz, e quando deves falar com um médico.</p></div>
+<div class="faqq" style="border-top:1px solid #1b1d1a;padding:18px 0">Que teste devo escolher? −<p style="font-size:15px;font-weight:400;letter-spacing:0;line-height:1.55;color:#3f423a;margin:10px 40px 0 0">Começa pelo que sentes. Cada teste diz o que mede e para quem não serve. Há um questionário de 5 perguntas que te sugere por onde começar.</p></div>
+<div class="faqq" style="border-top:1px solid #1b1d1a;padding:18px 0">Quando e como devo recolher? −<p style="font-size:15px;font-weight:400;letter-spacing:0;line-height:1.55;color:#3f423a;margin:10px 40px 0 0">[Dia, hora e jejum por validar com o laboratório.] Dizemos tudo antes de pagares, não depois do kit chegar.</p></div>
+
+
+
+<div class="faqq" style="border-top:1px solid #1b1d1a;padding:18px 0">Isto substitui o meu médico? −<p style="font-size:15px;font-weight:400;letter-spacing:0;line-height:1.55;color:#3f423a;margin:10px 40px 0 0">Não. O relatório explica os teus números e ajuda-te a preparar a conversa com um profissional.</p></div>
+<div class="faqq" style="border-top:1px solid #1b1d1a;padding:18px 0">O que fazem aos meus dados? −<p style="font-size:15px;font-weight:400;letter-spacing:0;line-height:1.55;color:#3f423a;margin:10px 40px 0 0">São dados de saúde, categoria especial no RGPD. Não os vendemos e podes pedir a eliminação a qualquer momento.</p></div>
+
+
 </div></div>
 </div>
-
 <div style="background:#1b1d1a;color:#f4f1ea;padding:48px 72px;font-size:14px;line-height:1.8">
 <div style="display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap"><div style="font-size:34px;font-weight:700;letter-spacing:-.09em">human<span style="color:#b84532">.</span></div><div>Hormonal · Energia · Coração · Como funciona · Contactos</div></div>
 <div style="margin-top:24px;border-top:1px solid #4a4f45;padding-top:16px;color:#b8bbaf;font-size:12px">Privacidade · Cookies · Termos de utilização · Informação legal · [Firma, NIF, sede, registo] · Protótipo. Informação educativa, não substitui aconselhamento médico.</div>
@@ -200,5 +172,5 @@ parent.postMessage({ready:1},'*');
 </script><script>
 addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var g=a.getAttribute('data-go');var h=a.getAttribute('href')||'';if(g){e.preventDefault();parent.postMessage({go:g},'*')}else if(h.charAt(0)!=='#'){e.preventDefault()}});
 function rep(){parent.postMessage({h:document.documentElement.scrollHeight},'*')}
-new ResizeObserver(rep).observe(document.body);addEventListener('load',rep);document.addEventListener('DOMContentLoaded',function(){var h=document.querySelector('.hdr'),bt=document.querySelector('.burger');if(h&&bt)bt.addEventListener('click',function(){var o=h.classList.toggle('open');bt.setAttribute('aria-expanded',o);bt.textContent=o?'✕':'☰';setTimeout(rep,50)});if(innerWidth<761){document.querySelectorAll('[style*="border-top:1px solid #1b1d1a"]').forEach(function(d){var p=d.querySelector(':scope>p');if(!p)return;d.classList.add('faqq');d.addEventListener('click',function(){d.classList.toggle('on');d.firstChild.nodeValue=d.firstChild.nodeValue.replace(/[−+]\s*$/,d.classList.contains('on')?'− ':'+ ');rep()});if(d.firstChild&&d.firstChild.nodeValue)d.firstChild.nodeValue=d.firstChild.nodeValue.replace(/[−+]\s*$/,'+ ')}); var m=document.querySelectorAll('.blk');m.forEach(function(x){if(/Do clique à rotina/.test(x.textContent)&&x.textContent.length<4000)x.classList.add('m-hide')})}});
+new ResizeObserver(rep).observe(document.body);addEventListener('load',rep);document.addEventListener('DOMContentLoaded',function(){var h=document.querySelector('.hdr'),bt=document.querySelector('.burger');if(h&&bt)bt.addEventListener('click',function(){var o=h.classList.toggle('open');bt.setAttribute('aria-expanded',o);bt.textContent=o?'✕':'☰';setTimeout(rep,50)});{document.querySelectorAll('[style*="border-top:1px solid #1b1d1a"]').forEach(function(d){var p=d.querySelector(':scope>p');if(!p)return;d.classList.add('faqq');d.addEventListener('click',function(){d.classList.toggle('on');d.firstChild.nodeValue=d.firstChild.nodeValue.replace(/[−+]\s*$/,d.classList.contains('on')?'− ':'+ ');rep()});if(d.firstChild&&d.firstChild.nodeValue)d.firstChild.nodeValue=d.firstChild.nodeValue.replace(/[−+]\s*$/,'+ ')});if(innerWidth<761){var m=document.querySelectorAll('.blk');m.forEach(function(x){if(/Do clique à rotina/.test(x.textContent)&&x.textContent.length<4000)x.classList.add('m-hide')})}}});
 </script></body></html>
